@@ -72,8 +72,10 @@ function applyI18n(next) {
   const dict = DICTS[lang] || DICTS.en;
   const tr = (key) => (dict[key] != null ? dict[key] : DICTS.en[key] != null ? DICTS.en[key] : key);
 
-  $$("[data-i18n]").forEach((el) => { el.innerHTML = fmt(tr(el.dataset.i18n)); });
-  $$("[data-i18n-html]").forEach((el) => { el.innerHTML = fmt(tr(el.dataset.i18nHtml)); });
+  $$("[data-i18n], [data-i18n-html]").forEach((el) => {
+    const key = el.dataset.i18n || el.dataset.i18nHtml;
+    if (key) el.innerHTML = fmt(tr(key));
+  });
   $$("[data-i18n-attr]").forEach((el) => {
     el.dataset.i18nAttr.split(";").forEach((pair) => {
       const idx = pair.indexOf(":");

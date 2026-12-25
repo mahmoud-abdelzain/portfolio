@@ -128,6 +128,18 @@ export function createAbout(tier, tokens, config) {
   ribbonGlow.frustumCulled = false;
   group.add(ribbonGlow);
 
+  /* Soft radial sprite texture shared by station dots and the particle portrait. */
+  const spriteCanvas = document.createElement("canvas");
+  spriteCanvas.width = spriteCanvas.height = 32;
+  const spCtx = spriteCanvas.getContext("2d");
+  const spGrad = spCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  spGrad.addColorStop(0, "rgba(255,255,255,1)");
+  spGrad.addColorStop(0.5, "rgba(255,255,255,0.65)");
+  spGrad.addColorStop(1, "rgba(255,255,255,0)");
+  spCtx.fillStyle = spGrad;
+  spCtx.fillRect(0, 0, 32, 32);
+  const dotTex = new THREE.CanvasTexture(spriteCanvas);
+
   /* ---------- Stations: orbit rings + drifting dots ---------- */
   const stationTs = [0.14, 0.5, 0.86];
   const ringGeo = new THREE.TorusGeometry(1, 0.012, 6, 72);
@@ -157,24 +169,12 @@ export function createAbout(tier, tokens, config) {
     }
     const dotGeo = new THREE.BufferGeometry();
     dotGeo.setAttribute("position", new THREE.BufferAttribute(dotPos, 3));
-    const dotMat = new THREE.PointsMaterial({ color: accent.clone(), size: 0.03, sizeAttenuation: true, transparent: true, opacity: 0.6, depthWrite: false });
+    const dotMat = new THREE.PointsMaterial({ color: accent.clone(), map: dotTex, size: 0.055, sizeAttenuation: true, transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending });
     const dots = new THREE.Points(dotGeo, dotMat);
     g.add(dots);
     group.add(g);
     return { g, rings, dots, dotGeo, dotMat };
   });
-
-  /* Soft radial sprite texture so particles look smooth and luminous. */
-  const spriteCanvas = document.createElement("canvas");
-  spriteCanvas.width = spriteCanvas.height = 32;
-  const spCtx = spriteCanvas.getContext("2d");
-  const spGrad = spCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  spGrad.addColorStop(0, "rgba(255,255,255,1)");
-  spGrad.addColorStop(0.5, "rgba(255,255,255,0.65)");
-  spGrad.addColorStop(1, "rgba(255,255,255,0)");
-  spCtx.fillStyle = spGrad;
-  spCtx.fillRect(0, 0, 32, 32);
-  const dotTex = new THREE.CanvasTexture(spriteCanvas);
 
   /* ---------- Particle portrait (procedural bust, or sampled from portrait.jpg) ---------- */
   const bust = new THREE.Group();
