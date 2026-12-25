@@ -20,6 +20,9 @@ export default {
   "nav.brandAria": "محمود عبد الزين — العودة إلى الأعلى",
   "nav.lite": "الوضع الخفيف",
   "nav.liteAria": "تشغيل أو إيقاف الوضع الخفيف (بدون 3D)",
+  "nav.soundOn": "الصوت يعمل",
+  "nav.soundOff": "الصوت متوقف",
+  "nav.soundAria": "تشغيل أو إيقاف المؤثرات الصوتية للواجهة",
 
   "hero.eyebrow": "مطوّر [[Backend]]",
   "hero.location": "الإسكندرية، مصر",
@@ -165,6 +168,7 @@ export default {
   "svc.script": "ما أقدّمه",
   "svc.title": "ماذا أبني",
   "svc.desc": "الخدمات التي يمكنني بناؤها لفريقك.",
+  "svc.cta": "تواصل معي",
   "svc.demoBadge": "Demo",
   "svc.demoNote": "بيانات محاكاة",
   "svc.stageAria": "دوّار الخدمات",

@@ -23,8 +23,8 @@
   touch-action: pan-y;
 }
 .project-card.is-active {
-  box-shadow: 0 36px 90px -34px var(--ink-shadow);
-  border-color: color-mix(in srgb, var(--text) 20%, transparent);
+  box-shadow: 0 36px 90px -34px var(--ink-shadow), 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--text) 22%, transparent);
 }
 .project-card:not(.is-active) { cursor: pointer; }
 .card-media { aspect-ratio: 16 / 9; align-self: center; width: 100%; }
@@ -64,7 +64,13 @@ html[lang="en"] .par dt { text-transform: uppercase; letter-spacing: .13em; }
 .project-card:not(.is-active) .card-open { pointer-events: none; }
 
 .car-foot { display: flex; align-items: center; gap: .9rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.car-meta { display: flex; align-items: center; gap: .65rem; min-width: 0; }
 .car-count { font-family: var(--font-mono); font-size: .78rem; color: var(--text); min-width: 4rem; text-align: center; }
+.car-active-name {
+  font-size: .84rem; font-weight: 600; color: var(--accent);
+  padding-inline-start: .65rem; border-inline-start: 1px solid var(--line);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 14rem;
+}
 .car-hint { flex: 1; color: var(--muted); font-size: .84rem; text-align: center; }
 .more-line { margin-top: 1.5rem; }
 
@@ -121,6 +127,7 @@ html[lang="ar"] .about-text p { line-height: 1.9; }
 html[lang="en"] .fact dt { text-transform: uppercase; letter-spacing: .14em; }
 .fact dd { font-size: .92rem; line-height: 1.5; }
 html[lang="ar"] .fact dd { line-height: 1.75; }
+.about-actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .75rem; }
 
 .about-visual { position: relative; padding-block-start: 3.4rem; min-height: 500px; }
 .station-card {
@@ -243,6 +250,7 @@ html[lang="ar"] .svc-desc { line-height: 1.9; }
   content: ""; position: absolute; inset-inline-start: 0; inset-block-start: .5em;
   width: 6px; height: 6px; background: var(--tint); border-radius: 1px; transform: rotate(45deg);
 }
+.svc-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .65rem; }
 .svc-demo {
   background: color-mix(in srgb, var(--ink-soft) 84%, var(--ink));
   border: 1px solid var(--line); border-top: 2px solid var(--tint); border-radius: var(--radius);
@@ -496,7 +504,8 @@ html.reduced .contact-email:hover { filter: none; }
 @media (max-width: 640px) {
   .car-hint { display: none; }
   .car-foot { justify-content: space-between; }
-  .car-count { flex: 1; }
+  .car-meta { flex: 1; justify-content: center; }
+  .car-active-name { max-width: 9.5rem; font-size: .78rem; }
   .carousel-stage { height: clamp(680px, 165vw, 790px); }
   .projects, .about, .services { padding-block: clamp(3.6rem, 9vh, 5rem); }
   .facts-list { grid-template-columns: minmax(0, 1fr); gap: 1rem; }

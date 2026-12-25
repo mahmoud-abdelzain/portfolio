@@ -1,13 +1,14 @@
 import gsap from "gsap";
 
 /* Projects: CSS-3D curved carousel + full-screen project dialog. */
-export function initProjects({ isReduced, lock: lockScroll }) {
+export function initProjects({ isReduced, lock: lockScroll, onStep, onOpen }) {
   const carousel = document.getElementById("carousel");
   const stage = document.getElementById("carouselStage");
   const cards = Array.from(stage.querySelectorAll(".project-card"));
   const prevBtn = document.getElementById("carPrev");
   const nextBtn = document.getElementById("carNext");
   const countEl = document.getElementById("carCount");
+  const nameEl = document.getElementById("carActiveName");
   const overlay = document.getElementById("projectOverlay");
   const inner = document.getElementById("overlayInner");
   const panels = Array.from(overlay.querySelectorAll(".overlay-panel"));
@@ -41,10 +42,16 @@ export function initProjects({ isReduced, lock: lockScroll }) {
       else card.removeAttribute("aria-hidden");
     });
     countEl.innerHTML = ltr(`0${index + 1} / 0${total}`);
+    if (nameEl) {
+      const title = cards[index]?.querySelector(".card-title");
+      if (title) nameEl.textContent = title.textContent.trim();
+    }
   }
 
   function setIndex(i) {
-    index = ((i % total) + total) % total;
+    const nextIdx = ((i % total) + total) % total;
+    if (nextIdx !== index && onStep) onStep(nextIdx);
+    index = nextIdx;
     layout();
   }
   const next = () => setIndex(index + 1);
@@ -136,6 +143,7 @@ export function initProjects({ isReduced, lock: lockScroll }) {
   function openProject(i, trigger) {
     opener = trigger || document.activeElement;
     oOpen = true;
+    if (onOpen) onOpen(i);
     overlay.hidden = false;
     lock(true);
     showPanel(i, 0);

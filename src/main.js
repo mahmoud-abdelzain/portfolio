@@ -8,6 +8,8 @@ import { signatureSVG } from "./signature.js";
 import { initProjects } from "./ui/project.js";
 import { initServices } from "./ui/services.js";
 import { initAccordion, initCopy, initWordmarkInteract } from "./ui/widgets.js";
+import { initSfx } from "./ui/sfx.js";
+import { initCursor } from "./ui/cursor.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,6 +58,8 @@ let servicesUi = null;
 let copyUi = null;
 let projectsUi = null;
 let wordmarkUi = null;
+let sfx = null;
+let cursorUi = null;
 const menuBtn = $("#menuBtn");
 const mobileMenu = $("#mobileMenu");
 
@@ -102,6 +106,7 @@ function applyI18n(next) {
   buildWordmark(lang);
   fitWordmark();
   syncStation(currentStation < 0 ? 0 : currentStation, false);
+  updateSoundButtons();
   if (menuOpen) menuBtn.setAttribute("aria-label", tr("nav.menuClose"));
 }
 
@@ -332,6 +337,16 @@ function updateLiteButtons() {
   });
 }
 
+function updateSoundButtons() {
+  const on = sfx ? sfx.isEnabled() : false;
+  $$("[data-sound-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.toggle("is-on", on);
+    const label = btn.querySelector("[data-sound-label]");
+    if (label) label.textContent = t(on ? "nav.soundOn" : "nav.soundOff");
+  });
+}
+
 function readTokens() {
   const cs = getComputedStyle(root);
   return {
@@ -425,6 +440,7 @@ async function setLite(on, persist = true) {
     ScrollTrigger.refresh();
   }
   updateScrollUI();
+  if (cursorUi) cursorUi.refresh();
 }
 
 /* ==========================================================================
@@ -822,6 +838,7 @@ async function onLangToggle() {
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => { fitWordmark(); if (stage) stage.refresh(); });
   }
+  if (cursorUi) cursorUi.refresh();
 }
 
 /* ==========================================================================
@@ -873,13 +890,24 @@ function boot() {
     } catch (e) { lenis = null; }
   }
 
+  sfx = initSfx();
+  cursorUi = initCursor({ isReduced: () => reduced, isLite: () => lite });
   applyI18n(lang);
 
   if (!reduced) gsap.set(heroItems, { opacity: 0, y: lite ? 14 : 26 });
   if (!reduced && !lite) prepStroke($$("#heroSig .sig-stroke"));
 
-  projectsUi = initProjects({ isReduced: () => reduced, lock: lockScroll });
-  servicesUi = initServices({ t, isReduced: () => reduced });
+  projectsUi = initProjects({
+    isReduced: () => reduced,
+    lock: lockScroll,
+    onStep: () => sfx.tick(),
+    onOpen: () => sfx.click(),
+  });
+  servicesUi = initServices({
+    t,
+    isReduced: () => reduced,
+    onStep: () => sfx.tick(),
+  });
   copyUi = initCopy({ t, showToast, email: config.email });
   wordmarkUi = initWordmarkInteract({ isReduced: () => reduced, isLite: () => lite });
   initAccordion();
@@ -909,10 +937,21 @@ function boot() {
 
   /* Events */
   const langBtn = $("#langToggle");
-  if (langBtn) langBtn.addEventListener("click", onLangToggle);
+  if (langBtn) langBtn.addEventListener("click", () => { sfx.click(); onLangToggle(); });
 
   $$("[data-lite-toggle]").forEach((btn) => {
-    btn.addEventListener("click", () => { if (!forcedLite) setLite(!lite); });
+    btn.addEventListener("click", () => { if (!forcedLite) { sfx.click(); setLite(!lite); } });
+  });
+
+  $$("[data-sound-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sfx.toggle();
+      updateSoundButtons();
+    });
+  });
+
+  $$(".journey-btn, .acc-btn, [data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => sfx.click());
   });
 
   $$("a[data-nav]").forEach((a) => {
@@ -920,13 +959,14 @@ function boot() {
       const href = a.getAttribute("href") || "";
       if (!href.startsWith("#")) return;
       e.preventDefault();
+      sfx.click();
       if (menuOpen) closeMenu(false);
       navigateTo(href);
     });
   });
 
   if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener("click", () => { menuOpen ? closeMenu(true) : openMenu(); });
+    menuBtn.addEventListener("click", () => { sfx.click(); menuOpen ? closeMenu(true) : openMenu(); });
     document.addEventListener("keydown", (e) => {
       if (!menuOpen) return;
       if (e.key === "Escape") { e.preventDefault(); closeMenu(true); return; }

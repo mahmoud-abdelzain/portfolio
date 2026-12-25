@@ -20,6 +20,9 @@ export default {
   "nav.brandAria": "Mahmoud Abdelzein — back to top",
   "nav.lite": "Lite mode",
   "nav.liteAria": "Turn Lite mode on or off (no 3D)",
+  "nav.soundOn": "Sound on",
+  "nav.soundOff": "Sound off",
+  "nav.soundAria": "Turn UI sound effects on or off",
 
   "hero.eyebrow": "Backend Developer",
   "hero.location": "Alexandria, Egypt",
@@ -165,6 +168,7 @@ export default {
   "svc.script": "What I do",
   "svc.title": "What I build",
   "svc.desc": "What I can build for a team.",
+  "svc.cta": "Get in touch",
   "svc.demoBadge": "Demo",
   "svc.demoNote": "Simulated data",
   "svc.stageAria": "Services carousel",

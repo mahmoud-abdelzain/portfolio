@@ -193,6 +193,10 @@
               </a>
             </li>
           </ul>
+          <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false" aria-label="Turn UI sound effects on or off" data-i18n-attr="aria-label:nav.soundAria">
+            <svg class="sound-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="sound-mute" d="m16 9 5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span data-sound-label>Sound off</span>
+          </button>
           <a class="scroll-cue" href="#projects" data-nav>
             <span class="scroll-cue-line" aria-hidden="true"><i></i></span>
             <span data-i18n="hero.scroll">Scroll to explore</span>
@@ -345,7 +349,10 @@
           <button class="round-btn" id="carPrev" type="button" aria-label="Previous project" data-i18n-attr="aria-label:work.prev">
             <svg class="icon-dir icon-dir--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <p class="car-count" id="carCount" aria-live="polite">01 / 03</p>
+          <div class="car-meta">
+            <p class="car-count" id="carCount" aria-live="polite">01 / 03</p>
+            <span class="car-active-name" id="carActiveName" aria-live="polite">TaskFlow API</span>
+          </div>
           <p class="car-hint" data-i18n="work.hint">Drag, scroll sideways or use the arrow keys</p>
           <button class="round-btn" id="carNext" type="button" aria-label="Next project" data-i18n-attr="aria-label:work.next">
             <svg class="icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -384,6 +391,12 @@
                 <div class="fact"><dt data-i18n="about.factLangLabel">Languages</dt><dd data-i18n="about.factLang">Arabic (native), English (working toward B1)</dd></div>
                 <div class="fact"><dt data-i18n="about.factInterestsLabel">Interests</dt><dd data-i18n="about.factInterests">Competitive programming, short-form video editing</dd></div>
               </dl>
+            </div>
+            <div class="about-actions" data-reveal>
+              <a class="btn btn--ghost btn--sm" href="/assets/cv.pdf" download data-config-link="cv">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="hero.downloadCv">Download CV</span>
+              </a>
             </div>
           </div>
 
@@ -465,6 +478,9 @@
                 <li data-i18n-html="svc.s1.i2">JWT login and role-based access</li>
                 <li data-i18n-html="svc.s1.i3">OpenAPI documentation</li>
               </ul>
+              <div class="svc-actions">
+                <a class="btn btn--ghost btn--sm" href="#contact" data-nav data-i18n="svc.cta">Get in touch</a>
+              </div>
             </div>
             <div class="svc-demo demo" data-demo="1" role="group" aria-label="Demo: an API request moving from client to API to database" data-i18n-attr="aria-label:svc.d1.aria">
               <div class="demo-head"><span class="demo-badge" data-i18n="svc.demoBadge">Demo</span><span class="demo-note" data-i18n="svc.demoNote">Simulated data</span></div>
@@ -496,6 +512,9 @@
                 <li data-i18n-html="svc.s2.i2">Flyway migrations</li>
                 <li data-i18n-html="svc.s2.i3">Query tuning and indexing</li>
               </ul>
+              <div class="svc-actions">
+                <a class="btn btn--ghost btn--sm" href="#contact" data-nav data-i18n="svc.cta">Get in touch</a>
+              </div>
             </div>
             <div class="svc-demo demo" data-demo="2" role="group" aria-label="Demo: a schema graph. Hover or focus a table to see its relations." data-i18n-attr="aria-label:svc.d2.aria">
               <div class="demo-head"><span class="demo-badge" data-i18n="svc.demoBadge">Demo</span><span class="demo-note" data-i18n="svc.demoNote">Simulated data</span></div>
@@ -526,6 +545,9 @@
                 <li data-i18n-html="svc.s3.i2">Idempotent upserts with retries</li>
                 <li data-i18n-html="svc.s3.i3">Scheduled containerised jobs</li>
               </ul>
+              <div class="svc-actions">
+                <a class="btn btn--ghost btn--sm" href="#contact" data-nav data-i18n="svc.cta">Get in touch</a>
+              </div>
             </div>
             <div class="svc-demo demo" data-demo="3" role="group" aria-label="Demo: a data batch moving through validate, transform and load" data-i18n-attr="aria-label:svc.d3.aria">
               <div class="demo-head"><span class="demo-badge" data-i18n="svc.demoBadge">Demo</span><span class="demo-note" data-i18n="svc.demoNote">Simulated data</span></div>
@@ -560,6 +582,9 @@
                 <li data-i18n-html="svc.s4.i2">GitHub Actions CI/CD</li>
                 <li data-i18n-html="svc.s4.i3">Nginx and Linux</li>
               </ul>
+              <div class="svc-actions">
+                <a class="btn btn--ghost btn--sm" href="#contact" data-nav data-i18n="svc.cta">Get in touch</a>
+              </div>
             </div>
             <div class="svc-demo demo" data-demo="4" role="group" aria-label="Demo: a deployment pipeline running build, test, package and deploy" data-i18n-attr="aria-label:svc.d4.aria">
               <div class="demo-head"><span class="demo-badge" data-i18n="svc.demoBadge">Demo</span><span class="demo-note" data-i18n="svc.demoNote">Simulated data</span></div>

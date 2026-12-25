@@ -1,7 +1,7 @@
 import gsap from "gsap";
 
 /* Services: 4 full slides + four interactive, clearly-labelled simulated demos. */
-export function initServices({ t, isReduced }) {
+export function initServices({ t, isReduced, onStep }) {
   const stage = document.getElementById("svcStage");
   const slides = Array.from(stage.querySelectorAll(".svc-slide"));
   const dots = Array.from(document.querySelectorAll("#svcDots .svc-dot"));
@@ -16,6 +16,7 @@ export function initServices({ t, isReduced }) {
     const nextIndex = ((i % total) + total) % total;
     if (nextIndex === index && slides[index].classList.contains("is-active")) return;
     index = nextIndex;
+    if (onStep) onStep(index);
     slides.forEach((s, k) => {
       s.hidden = k !== index;
       s.classList.toggle("is-active", k === index);
