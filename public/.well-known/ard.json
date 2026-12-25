@@ -1,0 +1,19 @@
+{
+  "version": "0.91",
+  "name": "Mahmoud Abdelzein — Backend Developer",
+  "description": "Bilingual (English / Arabic) portfolio for Mahmoud Abdelzein, Backend Developer in Alexandria, Egypt.",
+  "url": "https://mahmoud-abdelzain-portfolio.pages.dev/",
+  "resources": [
+    {
+      "name": "Portfolio Overview",
+      "description": "Structured summary of Mahmoud Abdelzein's backend development skills, projects, and contact links.",
+      "url": "https://mahmoud-abdelzain-portfolio.pages.dev/",
+      "mediaType": "text/markdown",
+      "representativeQueries": [
+        "Who is Mahmoud Abdelzein?",
+        "What backend projects has Mahmoud Abdelzein built?",
+        "How can I contact Mahmoud Abdelzein?"
+      ]
+    }
+  ]
+}

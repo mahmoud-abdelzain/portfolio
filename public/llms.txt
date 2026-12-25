@@ -14,7 +14,7 @@
 - BatchLift: Java CLI ETL tool importing supplier CSV files into PostgreSQL over JDBC/HikariCP with idempotent upserts and per-row error reporting (250,000 rows in under 2 minutes).
 
 ## Links & Contact
-- Portfolio: https://mahmoud-abdelzain-portfolio.pages.dev/
-- GitHub: https://github.com/mahmoud-abdelzain
-- LinkedIn: https://linkedin.com/in/mahmoud-abdel-zain-983064430
+- [Portfolio](https://mahmoud-abdelzain-portfolio.pages.dev/): Main bilingual portfolio site
+- [GitHub](https://github.com/mahmoud-abdelzain): Source code and backend repositories
+- [LinkedIn](https://linkedin.com/in/mahmoud-abdel-zain-983064430): Professional profile
 - Email: mahmoudabdelzain1@gmail.com
