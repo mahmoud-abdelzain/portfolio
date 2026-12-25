@@ -468,18 +468,16 @@ let entranceStarted = false;
 function startEntrance() {
   if (entranceStarted) return;
   entranceStarted = true;
-  if (!reduced) {
+  if (!reduced && !lite && window.innerWidth >= 768) {
     gsap.to(heroItems, {
       opacity: 1, y: 0,
-      duration: lite ? 0.5 : 0.9,
-      ease: lite ? "power2.out" : "power3.out",
-      stagger: lite ? 0.05 : 0.08,
+      duration: 0.9,
+      ease: "power3.out",
+      stagger: 0.08,
       clearProps: "opacity,transform",
     });
-    if (!lite) {
-      const paths = $$("#heroSig .sig-stroke");
-      if (paths.length) drawStrokes(paths, { duration: 1.1, ease: "power2.inOut", stagger: 0.25, delay: 0.4 });
-    }
+    const paths = $$("#heroSig .sig-stroke");
+    if (paths.length) drawStrokes(paths, { duration: 1.1, ease: "power2.inOut", stagger: 0.25, delay: 0.35 });
   }
   scheduleStage();
 }
@@ -920,8 +918,11 @@ function boot() {
   cursorUi = initCursor({ isReduced: () => reduced, isLite: () => lite });
   applyI18n(lang);
 
-  if (!reduced) gsap.set(heroItems, { opacity: 0, y: lite ? 14 : 26 });
-  if (!reduced && !lite) prepStroke($$("#heroSig .sig-stroke"));
+  const mobileView = window.innerWidth < 768;
+  if (!reduced && !lite && !mobileView) {
+    gsap.set(heroItems, { opacity: 0, y: 26 });
+    prepStroke($$("#heroSig .sig-stroke"));
+  }
 
   projectsUi = initProjects({
     isReduced: () => reduced,
