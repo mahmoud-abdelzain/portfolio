@@ -104,7 +104,7 @@ function applyI18n(next) {
   if (footerName) footerName.textContent = config.name[lang] || config.name.en;
 
   buildWordmark(lang);
-  fitWordmark();
+  requestAnimationFrame(fitWordmark);
   syncStation(currentStation < 0 ? 0 : currentStation, false);
   updateSoundButtons();
   if (menuOpen) menuBtn.setAttribute("aria-label", tr("nav.menuClose"));
@@ -954,12 +954,16 @@ function boot() {
   });
 
   window.addEventListener("load", () => {
-    fitWordmark();
-    ScrollTrigger.refresh();
-    updateScrollUI();
+    requestAnimationFrame(() => {
+      fitWordmark();
+      ScrollTrigger.refresh();
+      updateScrollUI();
+    });
   });
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => { fitWordmark(); ScrollTrigger.refresh(); });
+    document.fonts.ready.then(() => {
+      requestAnimationFrame(() => { fitWordmark(); ScrollTrigger.refresh(); });
+    });
   }
 
   /* Events */

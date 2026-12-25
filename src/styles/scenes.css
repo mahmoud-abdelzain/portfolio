@@ -75,8 +75,10 @@ html[lang="en"] .wm-line--2 { letter-spacing: .115em; }
 /* Arabic words stay whole inside one span so the letters keep their joined shapes. */
 .wm-char--ar { padding-inline: .02em; }
 .wm-line--ar2 { --wm-size: clamp(2.3rem, 10.5vw, 8.2rem); font-weight: 700; padding-block-start: .04em; }
-html.js .wordmark { visibility: hidden; }
-html.js .wordmark.is-built { visibility: visible; }
+@media (min-width: 768px) {
+  html.js .wordmark { visibility: hidden; }
+  html.js .wordmark.is-built { visibility: visible; }
+}
 .blob-anchor { display: inline-block; flex: none; width: .56em; height: .78em; margin-inline-start: .05em; align-self: center; }
 html.lite .wm-char--o, html.gl-lost .wm-char--o {
   background-image: linear-gradient(177deg,
