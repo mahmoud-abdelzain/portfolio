@@ -650,12 +650,18 @@ function applyScrollFx() {
   aboutST = aboutTween.scrollTrigger || null;
   fxList.push(aboutTween);
 
-  /* 3. Experience sheet rises with a parallax offset. */
+  /* 3. Experience sheet rises with a parallax offset, then tucks under Contact. */
   const sheetTween = gsap.fromTo("#expSheet", { yPercent: 9 }, {
     yPercent: 0, ease: "none",
     scrollTrigger: { trigger: ".experience", start: "top bottom", end: "top 28%", scrub: true },
   });
   fxList.push(sheetTween);
+
+  const tuckTween = gsap.to("#expSheet", {
+    scale: 0.96, opacity: 0.78, ease: "none",
+    scrollTrigger: { trigger: "#contact", start: "top bottom", end: "top 35%", scrub: true },
+  });
+  fxList.push(tuckTween);
 
   /* 4. Contact: one-shot grain/dither dissolve on arrival. */
   const dissolveST = ScrollTrigger.create({

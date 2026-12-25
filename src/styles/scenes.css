@@ -42,6 +42,17 @@ html[lang="ar"] .wordmark { font-weight: 700; line-height: 1.1; }
   display: flex; align-items: baseline; justify-content: center; white-space: nowrap;
   font-size: calc(var(--wm-size, 6rem) * var(--wm-fit, 1));
 }
+html:not(.reduced):not(.lite) .wordmark.is-built .wm-line {
+  animation: inkType .95s cubic-bezier(.16, 1, .3, 1) both;
+}
+html:not(.reduced):not(.lite) .wordmark.is-built .wm-line--2,
+html:not(.reduced):not(.lite) .wordmark.is-built .wm-line--ar2 {
+  animation-delay: .12s;
+}
+@keyframes inkType {
+  0% { opacity: 0; filter: blur(14px); clip-path: inset(0 0 95%); transform: translateY(18%); }
+  100% { opacity: 1; filter: blur(0); clip-path: inset(-10%); transform: translateY(0); }
+}
 .wm-line--1 { --wm-size: clamp(3.05rem, 13vw, 11.2rem); }
 .wm-line--2 { --wm-size: clamp(1.7rem, 8.2vw, 6.8rem); font-weight: 600; padding-inline-start: .1em; }
 .wm-line--ar { --wm-size: clamp(4.1rem, 21vw, 16.2rem); line-height: 1.18; padding-block: .1em .06em; }
@@ -110,8 +121,21 @@ html.lite .figma-box, html.gl-lost .figma-box { display: none; }
   width: clamp(6.8rem, 15vw, 11.5rem);
   color: var(--accent); transform: rotate(-4deg);
   filter: drop-shadow(0 0 16px var(--accent-glow));
+  transform-origin: 50% 50%;
+}
+html:not(.reduced):not(.lite) .hero-sig {
+  animation: settleSignature 1.8s cubic-bezier(.7, 0, .14, 1) both;
 }
 html[dir="rtl"] .hero-sig { transform: rotate(4deg); inset-inline-end: clamp(-1rem, 1vw, .75rem); }
+html[dir="rtl"]:not(.reduced):not(.lite) .hero-sig { animation-name: settleSignatureRtl; }
+@keyframes settleSignature {
+  0%, 48% { transform: translate(-24%, -46%) rotate(-7deg) scale(1.26); }
+  100% { transform: translate(0, 0) rotate(-4deg) scale(1); }
+}
+@keyframes settleSignatureRtl {
+  0%, 48% { transform: translate(24%, -46%) rotate(7deg) scale(1.26); }
+  100% { transform: translate(0, 0) rotate(4deg) scale(1); }
+}
 .hero-sig .sig-stroke { stroke-width: 2.5; }
 
 /* ---------- Support line + CTAs + bottom row ---------- */
@@ -135,28 +159,24 @@ html[lang="ar"] .hero-support { line-height: 1.85; max-width: 34ch; font-size: c
 .hero-socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 .scroll-cue {
   display: inline-flex; align-items: center; gap: .65rem;
-  font-family: var(--font-mono); font-size: .68rem; color: var(--muted);
+  font-family: var(--font-mono); font-size: .7rem; color: var(--muted);
   transition: color .2s ease;
 }
 .scroll-cue:hover { color: var(--text); }
-.scroll-cue-line { position: relative; display: block; width: 46px; height: 1px; background: var(--line); overflow: hidden; }
-.scroll-cue-line i {
-  position: absolute; inset-block: -1px; inset-inline-start: 0; width: 16px; height: 3px;
-  background: var(--accent); border-radius: var(--pill);
-  animation: cueSlide 2.4s var(--ease-travel) infinite;
+.mouse {
+  width: 17px; height: 26px; border: 1.5px solid color-mix(in srgb, var(--text) 48%, transparent);
+  border-radius: 12px; display: flex; justify-content: center; padding-top: 5px; flex: none;
+  transition: border-color .2s ease;
 }
-html[dir="rtl"] .scroll-cue-line i { inset-inline-start: auto; inset-inline-end: 0; animation-name: cueSlideRtl; }
-@keyframes cueSlide {
-  0% { transform: translateX(-18px); opacity: 0; }
-  25% { opacity: 1; }
-  75% { opacity: 1; }
-  100% { transform: translateX(48px); opacity: 0; }
+.scroll-cue:hover .mouse { border-color: var(--accent); }
+.mouse::before {
+  content: ""; width: 3px; height: 6px; border-radius: 10px;
+  background: var(--accent);
+  animation: mouseWheel 2s infinite;
 }
-@keyframes cueSlideRtl {
-  0% { transform: translateX(18px); opacity: 0; }
-  25% { opacity: 1; }
-  75% { opacity: 1; }
-  100% { transform: translateX(-48px); opacity: 0; }
+@keyframes mouseWheel {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(6px); opacity: .28; }
 }
 
 /* ---------- CSS tile fallback for Lite mode / reduced motion ---------- */
