@@ -5,10 +5,11 @@
   "url": "https://mahmoud-abdelzain-portfolio.pages.dev/",
   "entries": [
     {
-      "name": "Portfolio Overview",
+      "identifier": "mahmoud-abdelzein-portfolio",
+      "displayName": "Mahmoud Abdelzein — Portfolio Overview",
+      "type": "text/markdown",
       "description": "Structured summary of Mahmoud Abdelzein's backend development skills, projects, and contact links.",
       "url": "https://mahmoud-abdelzain-portfolio.pages.dev/",
-      "mediaType": "text/markdown",
       "representativeQueries": [
         "Who is Mahmoud Abdelzein?",
         "What backend projects has Mahmoud Abdelzein built?",
