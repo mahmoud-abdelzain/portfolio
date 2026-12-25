@@ -891,7 +891,11 @@ function boot() {
   injectSignatures();
   applyConfigLinks();
   probeMedia();
-  probeCv();
+  /* Defer CV existence check off the critical loading path so /assets/cv.pdf
+     does not delay PageSpeed network dependency tree. */
+  const deferCv = () => probeCv();
+  if (window.requestIdleCallback) window.requestIdleCallback(deferCv, { timeout: 3000 });
+  else window.setTimeout(deferCv, 1500);
 
   tier = detectTier();
   const webglOk = hasWebGL();

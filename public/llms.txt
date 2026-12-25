@@ -1,0 +1,20 @@
+# Mahmoud Abdelzein — Backend Developer
+
+> Bilingual (English / Arabic) portfolio for Mahmoud Abdelzein, a Backend Developer and first-year Computer Science student at Alamein International University (AIU), based in Alexandria, Egypt.
+
+## Core Focus
+- Languages: Java, SQL, Python, Bash
+- Frameworks: Spring Boot, Spring MVC, Spring Data JPA, Spring Security, Hibernate, JUnit 5, Mockito, REST APIs
+- Databases: PostgreSQL, MySQL, Redis, Flyway migrations, query tuning and indexing
+- Infrastructure & DevOps: Docker, Docker Compose, Git, GitHub, GitHub Actions, CI/CD, Maven, Linux, Nginx
+
+## Selected Projects
+- TaskFlow API: REST API for team task management built with Java 17, Spring Boot, Spring Security (JWT + roles), PostgreSQL, Flyway, OpenAPI, JUnit 5, and Docker Compose (40+ endpoints, 85% line coverage).
+- StockPilot: Inventory and reservation service using an append-only stock ledger, optimistic locking, Redis caching (~8x faster reads), PostgreSQL, and Testcontainers (0 oversells under 50 concurrent threads).
+- BatchLift: Java CLI ETL tool importing supplier CSV files into PostgreSQL over JDBC/HikariCP with idempotent upserts and per-row error reporting (250,000 rows in under 2 minutes).
+
+## Links & Contact
+- Portfolio: https://mahmoud-abdelzain-portfolio.pages.dev/
+- GitHub: https://github.com/mahmoud-abdelzain
+- LinkedIn: https://linkedin.com/in/mahmoud-abdel-zain-983064430
+- Email: mahmoudabdelzain1@gmail.com
