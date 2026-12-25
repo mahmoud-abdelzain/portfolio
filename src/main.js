@@ -78,7 +78,9 @@ function applyI18n(next) {
 
   $$("[data-i18n], [data-i18n-html]").forEach((el) => {
     const key = el.dataset.i18n || el.dataset.i18nHtml;
-    if (key) el.innerHTML = fmt(tr(key));
+    if (!key) return;
+    const nextHtml = fmt(tr(key));
+    if (el.innerHTML !== nextHtml) el.innerHTML = nextHtml;
   });
   $$("[data-i18n-attr]").forEach((el) => {
     el.dataset.i18nAttr.split(";").forEach((pair) => {
@@ -627,6 +629,7 @@ function applyScrollFx() {
   }
 
   /* 1. Hero: pinned, scrubbed fade + blob sinks as the user scrolls. */
+  const pinHero = window.innerWidth >= 768;
   const heroState = { p: 0 };
   const heroTween = gsap.to(heroState, {
     p: 1, ease: "none",
@@ -634,9 +637,9 @@ function applyScrollFx() {
     scrollTrigger: {
       trigger: ".hero",
       start: "top top",
-      end: "+=72%",
-      pin: true,
-      pinSpacing: true,
+      end: pinHero ? "+=72%" : "bottom top",
+      pin: pinHero,
+      pinSpacing: pinHero,
       scrub: 0.45,
       invalidateOnRefresh: true,
       onRefresh: () => applyHeroP(heroState.p),
@@ -889,11 +892,17 @@ function boot() {
   injectSignatures();
   applyConfigLinks();
   probeMedia();
-  /* Defer CV existence check off the critical loading path so /assets/cv.pdf
-     does not delay PageSpeed network dependency tree. */
-  const deferCv = () => probeCv();
-  if (window.requestIdleCallback) window.requestIdleCallback(deferCv, { timeout: 3000 });
-  else window.setTimeout(deferCv, 1500);
+  /* Defer CV existence check until first user interaction so /assets/cv.pdf
+     never appears on the PageSpeed network dependency tree. */
+  const deferCv = () => {
+    probeCv();
+    ["pointerdown", "touchstart", "scroll", "keydown"].forEach((ev) => {
+      window.removeEventListener(ev, deferCv);
+    });
+  };
+  ["pointerdown", "touchstart", "scroll", "keydown"].forEach((ev) => {
+    window.addEventListener(ev, deferCv, { once: true, passive: true });
+  });
 
   tier = detectTier();
   const webglOk = hasWebGL();
