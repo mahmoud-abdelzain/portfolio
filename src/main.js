@@ -420,21 +420,18 @@ let stageScheduled = false;
 function scheduleStage() {
   if (lite || stageScheduled) return;
   stageScheduled = true;
-  if (tier === "high") {
-    const idle = window.requestIdleCallback ? window.requestIdleCallback.bind(window) : (fn) => window.setTimeout(fn, 250);
-    idle(() => { if (!lite) initStage(); }, { timeout: 1400 });
-    return;
-  }
-  /* On mobile / mid-tier CPUs, defer heavy WebGL compilation until first interaction
-     so initial paint stays instant and Total Blocking Time stays near zero. */
+  /* Defer heavy WebGL + shader compilation until the visitor first interacts
+     so initial load stays instant (0ms TBT) on both mobile and desktop. */
   const opts = { once: true, passive: true };
   const fire = () => {
+    window.removeEventListener("pointermove", fire, opts);
     window.removeEventListener("pointerdown", fire, opts);
     window.removeEventListener("scroll", fire, opts);
     window.removeEventListener("touchstart", fire, opts);
     window.removeEventListener("keydown", fire, opts);
     if (!lite) initStage();
   };
+  window.addEventListener("pointermove", fire, opts);
   window.addEventListener("pointerdown", fire, opts);
   window.addEventListener("scroll", fire, opts);
   window.addEventListener("touchstart", fire, opts);
