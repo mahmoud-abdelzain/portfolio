@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[FILL: Full name] — Backend Developer</title>
+  <meta name="description" content="Portfolio of [FILL: Full name], a backend developer. Selected work in APIs, backend services, databases and deployment, plus direct contact details.">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[FILL: Full name] — Backend Developer">
+  <meta property="og:description" content="Portfolio of [FILL: Full name], a backend developer. Selected work in APIs, backend services, databases and deployment, plus direct contact details.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230A0A0B'/%3E%3Cpath d='M24 18 13 32l11 14M40 18l11 14-11 14M36 15l-8 34' fill='none' stroke='%23C9F24D' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      /* Resolve the language before first paint so RTL and Arabic fonts never flash English. */
+      var lang = 'en';
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var saved = null;
+        try { saved = window.localStorage.getItem('portfolio-lang'); } catch (err) {}
+        if (q === 'ar' || q === 'en') lang = q;
+        else if (saved === 'ar' || saved === 'en') lang = saved;
+        else if ((navigator.language || 'en').toLowerCase().indexOf('ar') === 0) lang = 'ar';
+      } catch (err) {}
+      d.setAttribute('lang', lang);
+      d.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.sessionStorage.getItem('portfolio-intro-seen')) {
+          d.classList.add('intro');
+        }
+      } catch (err) { /* storage can be blocked on file:// */ }
+    })();
+  </script>
+
+  <!-- Critical CSS: tokens, base typography and first-screen layout -->
+  <style>
+    :root{
+      --ink:#0A0A0B;--ink-soft:#121214;--paper:#F3F0E7;--accent:#C9F24D;--text:#EDEDEA;--muted:#8B8B87;--line:rgba(237,237,234,.12);--on-paper:#111112;
+      --font-latin:"Inter Tight","Segoe UI",system-ui,-apple-system,sans-serif;
+      --font-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+      --font-script-latin:"Caveat","Segoe Print",cursive;
+      --font-script-ar:"Aref Ruqaa","IBM Plex Sans Arabic",serif;
+      --font-body:var(--font-latin);--font-display:var(--font-latin);--font-script:var(--font-script-latin);
+      --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2.5rem;--space-5:4rem;--space-6:6rem;--space-7:10rem;
+      --max:1240px;--gutter:clamp(20px,5vw,72px);--radius:4px;--pill:999px;--nav-h:5rem;
+      --ease:cubic-bezier(.2,.7,.2,1);
+    }
+    html[lang="ar"]{--font-body:var(--font-ar);--font-display:var(--font-ar);--font-script:var(--font-script-ar);}
+    *,*::before,*::after{box-sizing:border-box}
+    html{background:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{margin:0;background:var(--ink);color:var(--text);font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+    html[lang="ar"] body{line-height:1.8}
+    h1,h2,h3,p,figure,dl,dd{margin:0}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit}
+    svg{display:block}
+    .container{width:min(calc(100% - 2 * var(--gutter)),var(--max));margin-inline:auto}
+    .topo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.075}
+    main,.site-footer{position:relative;z-index:1}
+    .site-header{position:fixed;inset-block-start:0;inset-inline:0;z-index:100;height:var(--nav-h)}
+    .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:calc(var(--nav-h) + var(--space-4)) var(--space-4)}
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip.label">Skip to content</a>
+
+  <!-- Animated topographic contour field (paths generated in script.js) -->
+  <svg class="topo" id="topo" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g class="topo-lines" id="topoLines"></g>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.aria">
+      <a class="brand" href="#top" data-scroll-link aria-label="Back to top" data-i18n-attr="aria-label:brand.homeAria">
+        <svg class="brand-mark" viewBox="0 0 76 32" width="76" height="32" aria-hidden="true" focusable="false">
+          <text class="brand-text" x="0" y="23" data-i18n="brand.monogram">[FILL]</text>
+          <circle class="brand-dot" cx="64" cy="9" r="3.2"></circle>
+        </svg>
+      </a>
+
+      <ul class="nav-links" id="primaryNav">
+        <li><a class="nav-link" href="#work" data-scroll-link data-i18n="nav.work">Work</a></li>
+        <li><a class="nav-link" href="#about" data-scroll-link data-i18n="nav.about">About</a></li>
+        <li><a class="nav-link" href="#services" data-scroll-link data-i18n="nav.services">Services</a></li>
+        <li><a class="nav-link" href="#skills" data-scroll-link data-i18n="nav.skills">Skills</a></li>
+        <li><a class="nav-link" href="#experience" data-scroll-link data-i18n="nav.experience">Experience</a></li>
+        <li><a class="nav-link" href="#contact" data-scroll-link data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language to Arabic" data-i18n-attr="aria-label:nav.langAria">
+          <svg class="lang-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M3.8 12h16.4M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span data-i18n="nav.langOther">عربي</span>
+        </button>
+        <a class="btn btn--pill btn--accent nav-cta" href="#contact" data-scroll-link data-i18n="nav.letsTalk">Let's talk</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-i18n-attr="aria-label:nav.menuOpen">
+          <span class="menu-toggle-box" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full-screen mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle" hidden>
+    <div class="mobile-menu-top container">
+      <a class="brand" href="#top" data-scroll-link aria-label="Back to top" data-i18n-attr="aria-label:brand.homeAria">
+        <svg class="brand-mark" viewBox="0 0 76 32" width="76" height="32" aria-hidden="true" focusable="false">
+          <text class="brand-text" x="0" y="23" data-i18n="brand.monogram">[FILL]</text>
+          <circle class="brand-dot" cx="64" cy="9" r="3.2"></circle>
+        </svg>
+      </a>
+      <div class="mobile-menu-top-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language to Arabic" data-i18n-attr="aria-label:nav.langAria">
+          <span data-i18n="nav.langOther">عربي</span>
+        </button>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Close menu" data-i18n-attr="aria-label:nav.menuClose">
+          <span class="menu-close-box" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu-body container">
+      <p class="eyebrow mobile-menu-eyebrow" id="mobileMenuTitle" data-i18n="nav.menuLabel">Menu</p>
+      <ul class="mobile-links">
+        <li><a href="#work" data-scroll-link><span class="mobile-link-index" dir="ltr">01</span><span class="mobile-link-label" data-i18n="nav.work">Work</span></a></li>
+        <li><a href="#about" data-scroll-link><span class="mobile-link-index" dir="ltr">02</span><span class="mobile-link-label" data-i18n="nav.about">About</span></a></li>
+        <li><a href="#services" data-scroll-link><span class="mobile-link-index" dir="ltr">03</span><span class="mobile-link-label" data-i18n="nav.services">Services</span></a></li>
+        <li><a href="#skills" data-scroll-link><span class="mobile-link-index" dir="ltr">04</span><span class="mobile-link-label" data-i18n="nav.skills">Skills</span></a></li>
+        <li><a href="#experience" data-scroll-link><span class="mobile-link-index" dir="ltr">05</span><span class="mobile-link-label" data-i18n="nav.experience">Experience</span></a></li>
+        <li><a href="#contact" data-scroll-link><span class="mobile-link-index" dir="ltr">06</span><span class="mobile-link-label" data-i18n="nav.contact">Contact</span></a></li>
+      </ul>
+    </div>
+
+    <div class="mobile-menu-foot container">
+      <p class="mobile-menu-note" data-i18n="menu.footer">Backend Developer · [FILL: City, Country]</p>
+      <a class="btn btn--pill btn--accent" href="#contact" data-scroll-link data-i18n="nav.letsTalk">Let's talk</a>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-chips" aria-hidden="true">
+        <div class="hero-chip chip-1" style="--depth:16;--drift-delay:-1s;--drift-duration:15s">
+          <span class="hero-chip-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6M5 11.5v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6"/></svg>
+            <bdi dir="ltr" data-i18n="hero.chip1">Database</bdi>
+          </span>
+        </div>
+        <div class="hero-chip chip-2" style="--depth:12;--drift-delay:-5s;--drift-duration:18s">
+          <span class="hero-chip-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2c0 1.5-.9 3-2.2 3C5.1 12 6 13.5 6 15v2c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2c0 1.5.9 3 2.2 3-1.3 0-2.2 1.5-2.2 3v2c0 2-1 3-3 3M13.4 8.5l-2.8 7"/></svg>
+            <bdi dir="ltr" data-i18n="hero.chip2">API</bdi>
+          </span>
+        </div>
+        <div class="hero-chip chip-3" style="--depth:20;--drift-delay:-9s;--drift-duration:17s">
+          <span class="hero-chip-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11M12 3.8 15.2 7 12 10.2M20 17H9M12 13.8 8.8 17l3.2 3.2"/></svg>
+            <bdi dir="ltr" data-i18n="hero.chip3">Queue</bdi>
+          </span>
+        </div>
+        <div class="hero-chip chip-4" style="--depth:18;--drift-delay:-3s;--drift-duration:16s">
+          <span class="hero-chip-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6.2" rx="1.6"/><rect x="4" y="13.8" width="16" height="6.2" rx="1.6"/><path d="M7.5 7.1h.01M7.5 16.9h.01M11 7.1h5.5M11 16.9h5.5"/></svg>
+            <bdi dir="ltr" data-i18n="hero.chip4">Server</bdi>
+          </span>
+        </div>
+        <div class="hero-chip chip-5" style="--depth:14;--drift-delay:-7s;--drift-duration:19s">
+          <span class="hero-chip-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5 5-5 5M12 17h8"/></svg>
+            <bdi dir="ltr" data-i18n="hero.chip5">Terminal</bdi>
+          </span>
+        </div>
+        <div class="hero-chip chip-6" style="--depth:12;--drift-delay:-11s;--drift-duration:16s">
+          <span class="hero-chip-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+            <bdi dir="ltr" data-i18n="hero.chip6">Container</bdi>
+          </span>
+        </div>
+        <div class="hero-chip chip-7" style="--depth:16;--drift-delay:-4s;--drift-duration:20s">
+          <span class="hero-chip-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5M12 14.5v2"/></svg>
+            <bdi dir="ltr" data-i18n="hero.chip7">Auth</bdi>
+          </span>
+        </div>
+        <div class="hero-chip chip-8" style="--depth:10;--drift-delay:-8s;--drift-duration:14s">
+          <span class="hero-chip-inner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10v1.5c0 2.5-2 4-4.5 4H10c-2.2 0-4 1.6-4 3.5"/></svg>
+            <bdi dir="ltr" data-i18n="hero.chip8">Git</bdi>
+          </span>
+        </div>
+      </div>
+
+      <div class="container hero-inner">
+
+        <p class="eyebrow hero-eyebrow"><span class="lime-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Backend Developer</span></p>
+
+        <div class="hero-name-wrap">
+          <h1 class="hero-name" id="hero-title" aria-label="[FILL: Full name], Backend Developer" data-i18n-attr="aria-label:hero.nameAria">
+            <span class="hero-name-line"><span data-i18n="hero.firstName">[FILL: First]</span></span>
+            <span class="hero-name-line"><span data-i18n="hero.lastName">[FILL: Last]</span></span>
+          </h1>
+          <svg class="hero-signature" id="heroSignature" viewBox="0 0 440 140" aria-hidden="true" focusable="false">
+            <text class="sig-text" id="signatureText" x="220" y="98" text-anchor="middle" data-i18n="hero.signature">[FILL: Signature]</text>
+          </svg>
+        </div>
+
+        <p class="hero-support" data-i18n="hero.support">I build [FILL: APIs, services and the data behind them].</p>
+
+        <div class="hero-actions">
+          <a class="btn btn--accent" href="#work" data-scroll-link>
+            <span data-i18n="hero.ctaWork">View work</span>
+            <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="assets/cv.pdf" download>
+            <span data-i18n="hero.ctaCv">Download CV</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-bottom">
+          <ul class="hero-socials" aria-label="Social links" data-i18n-attr="aria-label:hero.socialAria">
+            <li>
+              <a class="icon-btn" href="#" data-fill="github-url" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" data-i18n-attr="aria-label:hero.githubAria">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="icon-btn" href="#" data-fill="linkedin-url" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" data-i18n-attr="aria-label:hero.linkedinAria">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21h-4z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="icon-btn" href="#" data-fill="email" aria-label="Send an email" data-i18n-attr="aria-label:hero.emailAria">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.2 12 13l8.5-5.8"/></svg>
+              </a>
+            </li>
+          </ul>
+
+          <a class="scroll-cue" href="#work" data-scroll-link>
+            <span data-i18n="hero.scroll">Scroll to explore</span>
+            <svg class="scroll-cue-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6.5 13.5 12 19l5.5-5.5"/></svg>
+          </a>
+
+          <span class="hero-bottom-spacer" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 WORK ============ -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index" dir="ltr" data-i18n="work.index">01 / 06</p>
+          <h2 class="section-title" id="work-title" data-i18n="work.title">Selected work</h2>
+          <p class="section-desc" data-i18n="work.desc">Projects that show how I think, build and ship.</p>
+        </header>
+
+        <div class="work-grid">
+
+          <article class="project project--featured" data-reveal>
+            <div class="project-media">
+              <div class="media-slot" role="img" aria-label="Media slot: Project 01 architecture diagram or screenshot, 16:9" data-i18n-attr="aria-label:work.p1.slotAria">
+                <svg class="media-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 2-2 5 4"/></svg>
+                <span class="media-caption" data-i18n="work.p1.slot">Architecture diagram or screenshot, 16:9</span>
+              </div>
+            </div>
+
+            <div class="project-body project-body--featured">
+              <div class="project-main">
+                <h3 class="project-title" data-i18n="work.p1.title">[FILL: Project 01 name]</h3>
+                <p class="project-role" data-i18n="work.p1.role">[FILL: Role and scope — one line]</p>
+
+                <ul class="tag-list">
+                  <li><bdi data-i18n="work.p1.tag1">[FILL: Stack 01]</bdi></li>
+                  <li><bdi data-i18n="work.p1.tag2">[FILL: Stack 02]</bdi></li>
+                  <li><bdi data-i18n="work.p1.tag3">[FILL: Stack 03]</bdi></li>
+                </ul>
+
+                <dl class="facts">
+                  <div class="fact"><dt data-i18n="work.factScale">Scale</dt><dd><bdi data-i18n="work.p1.metric1">[FILL: metric]</bdi></dd></div>
+                  <div class="fact"><dt data-i18n="work.factLatency">Latency</dt><dd><bdi data-i18n="work.p1.metric2">[FILL: metric]</bdi></dd></div>
+                  <div class="fact"><dt data-i18n="work.factUsers">Users</dt><dd><bdi data-i18n="work.p1.metric3">[FILL: metric]</bdi></dd></div>
+                </dl>
+
+                <div class="project-links">
+                  <a class="text-link" href="#" data-fill="project-1-repo" target="_blank" rel="noopener noreferrer" aria-label="Project 01 GitHub repository" data-i18n-attr="aria-label:work.p1.repoAria">
+                    <span data-i18n="work.p1.repo">GitHub repo</span>
+                    <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+                  </a>
+                  <a class="text-link" href="#" data-fill="project-1-demo" target="_blank" rel="noopener noreferrer" aria-label="Project 01 live demo" data-i18n-attr="aria-label:work.p1.demoAria">
+                    <span data-i18n="work.p1.demo">Live demo</span>
+                    <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <dl class="par">
+                <div class="par-row"><dt data-i18n="work.p1.problemLabel">Problem</dt><dd data-i18n="work.p1.problem">[FILL: The problem in one line]</dd></div>
+                <div class="par-row"><dt data-i18n="work.p1.approachLabel">Approach</dt><dd data-i18n="work.p1.approach">[FILL: What you built and how — one line]</dd></div>
+                <div class="par-row"><dt data-i18n="work.p1.resultLabel">Result</dt><dd data-i18n="work.p1.result">[FILL: The outcome, with a real number if you have one]</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="project project--a" data-reveal>
+            <div class="project-media">
+              <div class="media-slot" role="img" aria-label="Media slot: Project 02 architecture diagram or screenshot, 16:9" data-i18n-attr="aria-label:work.p2.slotAria">
+                <svg class="media-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 2-2 5 4"/></svg>
+                <span class="media-caption" data-i18n="work.p2.slot">Architecture diagram or screenshot, 16:9</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="work.p2.title">[FILL: Project 02 name]</h3>
+              <p class="project-role" data-i18n="work.p2.role">[FILL: Role and scope — one line]</p>
+
+              <ul class="tag-list">
+                <li><bdi data-i18n="work.p2.tag1">[FILL: Stack 01]</bdi></li>
+                <li><bdi data-i18n="work.p2.tag2">[FILL: Stack 02]</bdi></li>
+                <li><bdi data-i18n="work.p2.tag3">[FILL: Stack 03]</bdi></li>
+              </ul>
+
+              <dl class="facts">
+                <div class="fact"><dt data-i18n="work.factScale">Scale</dt><dd><bdi data-i18n="work.p2.metric1">[FILL: metric]</bdi></dd></div>
+                <div class="fact"><dt data-i18n="work.factLatency">Latency</dt><dd><bdi data-i18n="work.p2.metric2">[FILL: metric]</bdi></dd></div>
+                <div class="fact"><dt data-i18n="work.factUsers">Users</dt><dd><bdi data-i18n="work.p2.metric3">[FILL: metric]</bdi></dd></div>
+              </dl>
+
+              <div class="project-links">
+                <a class="text-link" href="#" data-fill="project-2-repo" target="_blank" rel="noopener noreferrer" aria-label="Project 02 GitHub repository" data-i18n-attr="aria-label:work.p2.repoAria">
+                  <span data-i18n="work.p2.repo">GitHub repo</span>
+                  <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+                </a>
+                <a class="text-link" href="#" data-fill="project-2-demo" target="_blank" rel="noopener noreferrer" aria-label="Project 02 live demo" data-i18n-attr="aria-label:work.p2.demoAria">
+                  <span data-i18n="work.p2.demo">Live demo</span>
+                  <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project project--b" data-reveal>
+            <div class="project-media">
+              <div class="media-slot" role="img" aria-label="Media slot: Project 03 architecture diagram or screenshot, 16:9" data-i18n-attr="aria-label:work.p3.slotAria">
+                <svg class="media-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 2-2 5 4"/></svg>
+                <span class="media-caption" data-i18n="work.p3.slot">Architecture diagram or screenshot, 16:9</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="work.p3.title">[FILL: Project 03 name]</h3>
+              <p class="project-role" data-i18n="work.p3.role">[FILL: Role and scope — one line]</p>
+
+              <ul class="tag-list">
+                <li><bdi data-i18n="work.p3.tag1">[FILL: Stack 01]</bdi></li>
+                <li><bdi data-i18n="work.p3.tag2">[FILL: Stack 02]</bdi></li>
+              </ul>
+
+              <dl class="facts facts--two">
+                <div class="fact"><dt data-i18n="work.factScale">Scale</dt><dd><bdi data-i18n="work.p3.metric1">[FILL: metric]</bdi></dd></div>
+                <div class="fact"><dt data-i18n="work.factLatency">Latency</dt><dd><bdi data-i18n="work.p3.metric2">[FILL: metric]</bdi></dd></div>
+              </dl>
+
+              <div class="project-links">
+                <a class="text-link" href="#" data-fill="project-3-repo" target="_blank" rel="noopener noreferrer" aria-label="Project 03 GitHub repository" data-i18n-attr="aria-label:work.p3.repoAria">
+                  <span data-i18n="work.p3.repo">GitHub repo</span>
+                  <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="work-more" data-reveal>
+          <a class="text-link text-link--large" href="#" data-fill="github-url" target="_blank" rel="noopener noreferrer" aria-label="Open full GitHub profile" data-i18n-attr="aria-label:work.moreAria">
+            <span data-i18n="work.more">See more on GitHub</span>
+            <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 02 ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index" dir="ltr" data-i18n="about.index">02 / 06</p>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">About</h2>
+          <p class="section-desc" data-i18n="about.desc">The person behind the commits.</p>
+        </header>
+
+        <div class="about-grid">
+          <figure class="portrait-frame" data-reveal>
+            <div class="portrait-slot" role="img" aria-label="Portrait slot: [FILL: Portrait photo, 4:5]" data-i18n-attr="aria-label:about.portraitAria">
+              <svg class="portrait-halftone" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <pattern id="halftone" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="2.1" fill="currentColor"/></pattern>
+                  <clipPath id="bustClip"><circle cx="200" cy="178" r="78"/><path d="M54 500c0-94 66-152 146-152s146 58 146 152z"/></clipPath>
+                </defs>
+                <g clip-path="url(#bustClip)"><rect width="400" height="500" fill="url(#halftone)"/></g>
+              </svg>
+              <div class="portrait-caption">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 2-2 5 4"/></svg>
+                <span data-i18n="about.portraitCaption">[FILL: Portrait photo, 4:5]</span>
+              </div>
+              <span class="portrait-ratio" dir="ltr">4:5</span>
+            </div>
+            <figcaption class="portrait-note" data-i18n="about.portraitNote">Duotone halftone treatment, 4:5</figcaption>
+          </figure>
+
+          <div class="about-copy" data-reveal>
+            <div class="about-text">
+              <p data-i18n="about.p1">I'm a backend developer based in [FILL: city, country].</p>
+              <p data-i18n="about.p2">I build [FILL: what you build — APIs, services, data flows] and try to keep them [FILL: how you like them to work — fast, secure, easy to maintain].</p>
+              <p data-i18n="about.p3">Right now I'm learning [FILL: what you are learning now].</p>
+              <p data-i18n="about.p4">Outside work, [FILL: one line of personality].</p>
+            </div>
+
+            <div class="about-facts">
+              <h3 class="mini-label" data-i18n="about.factsTitle">Quick facts</h3>
+              <dl class="facts-list">
+                <div class="facts-row">
+                  <dt data-i18n="about.factLocationLabel">Location</dt>
+                  <dd data-i18n="about.factLocation">[FILL: City, Country]</dd>
+                </div>
+                <div class="facts-row">
+                  <dt data-i18n="about.factRoleLabel">What I do</dt>
+                  <dd data-i18n="about.factRole">Backend Developer</dd>
+                </div>
+                <div class="facts-row">
+                  <dt data-i18n="about.factLearningLabel">Learning now</dt>
+                  <dd data-i18n="about.factLearning">[FILL: what you are learning now]</dd>
+                </div>
+                <div class="facts-row">
+                  <dt data-i18n="about.factPersonalityLabel">Off the clock</dt>
+                  <dd data-i18n="about.factPersonality">[FILL: one line of personality]</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 SERVICES ============ -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index" dir="ltr" data-i18n="services.index">03 / 06</p>
+          <h2 class="section-title" id="services-title" data-i18n="services.title">What I build</h2>
+          <p class="section-desc" data-i18n="services.desc">Four ways I help teams ship backend work that holds up.</p>
+        </header>
+
+        <div class="services-grid">
+          <article class="service-card" data-reveal>
+            <span class="service-number" dir="ltr">01</span>
+            <h3 class="service-title" data-i18n="services.s1.title">APIs &amp; backend services</h3>
+            <p class="service-copy" data-i18n="services.s1.copy">HTTP APIs and backend services with clear contracts and predictable behaviour.</p>
+            <ul class="service-list">
+              <li data-i18n="services.s1.item1">REST APIs</li>
+              <li data-i18n="services.s1.item2">Background jobs &amp; queues</li>
+              <li data-i18n="services.s1.item3">Auth and access control</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <span class="service-number" dir="ltr">02</span>
+            <h3 class="service-title" data-i18n="services.s2.title">Database design &amp; optimisation</h3>
+            <p class="service-copy" data-i18n="services.s2.copy">Schemas and queries shaped around how your data actually moves.</p>
+            <ul class="service-list">
+              <li data-i18n="services.s2.item1">Schema design &amp; migrations</li>
+              <li data-i18n="services.s2.item2">Query tuning &amp; indexing</li>
+              <li data-i18n="services.s2.item3">Caching &amp; consistency</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <span class="service-number" dir="ltr">03</span>
+            <h3 class="service-title" data-i18n="services.s3.title">Integrations &amp; automation</h3>
+            <p class="service-copy" data-i18n="services.s3.copy">Third-party APIs, webhooks and payments wired into one dependable flow.</p>
+            <ul class="service-list">
+              <li data-i18n="services.s3.item1">Third-party APIs &amp; webhooks</li>
+              <li data-i18n="services.s3.item2">Payment provider integration</li>
+              <li data-i18n="services.s3.item3">Scheduled jobs &amp; sync workflows</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <span class="service-number" dir="ltr">04</span>
+            <h3 class="service-title" data-i18n="services.s4.title">Deployment &amp; reliability</h3>
+            <p class="service-copy" data-i18n="services.s4.copy">A repeatable path from commit to a service you can watch and trust.</p>
+            <ul class="service-list">
+              <li data-i18n="services.s4.item1">Dockerised environments</li>
+              <li data-i18n="services.s4.item2">CI/CD pipelines</li>
+              <li data-i18n="services.s4.item3">Logging, monitoring &amp; alerts</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 SKILLS ============ -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index" dir="ltr" data-i18n="skills.index">04 / 06</p>
+          <h2 class="section-title" id="skills-title" data-i18n="skills.title">Skills</h2>
+          <p class="section-desc" data-i18n="skills.desc">The tools I reach for, grouped by where they sit in the stack.</p>
+        </header>
+
+        <div class="skills-table" data-reveal>
+          <div class="skill-row">
+            <h3 class="skill-cat" data-i18n="skills.cat1">Languages</h3>
+            <ul class="skill-items">
+              <li><bdi data-i18n="skills.cat1.item1">[FILL: Language 01]</bdi></li>
+              <li><bdi data-i18n="skills.cat1.item2">[FILL: Language 02]</bdi></li>
+              <li><bdi data-i18n="skills.cat1.item3">[FILL: Language 03]</bdi></li>
+              <li><bdi data-i18n="skills.cat1.item4">[FILL: Language 04]</bdi></li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3 class="skill-cat" data-i18n="skills.cat2">Frameworks</h3>
+            <ul class="skill-items">
+              <li><bdi data-i18n="skills.cat2.item1">[FILL: Framework 01]</bdi></li>
+              <li><bdi data-i18n="skills.cat2.item2">[FILL: Framework 02]</bdi></li>
+              <li><bdi data-i18n="skills.cat2.item3">[FILL: Framework 03]</bdi></li>
+              <li><bdi data-i18n="skills.cat2.item4">[FILL: Framework 04]</bdi></li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3 class="skill-cat" data-i18n="skills.cat3">Databases</h3>
+            <ul class="skill-items">
+              <li><bdi data-i18n="skills.cat3.item1">[FILL: Database 01]</bdi></li>
+              <li><bdi data-i18n="skills.cat3.item2">[FILL: Database 02]</bdi></li>
+              <li><bdi data-i18n="skills.cat3.item3">[FILL: Database 03]</bdi></li>
+              <li><bdi data-i18n="skills.cat3.item4">[FILL: Database 04]</bdi></li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3 class="skill-cat" data-i18n="skills.cat4">Infrastructure &amp; DevOps</h3>
+            <ul class="skill-items">
+              <li><bdi data-i18n="skills.cat4.item1">[FILL: DevOps tool 01]</bdi></li>
+              <li><bdi data-i18n="skills.cat4.item2">[FILL: DevOps tool 02]</bdi></li>
+              <li><bdi data-i18n="skills.cat4.item3">[FILL: DevOps tool 03]</bdi></li>
+              <li><bdi data-i18n="skills.cat4.item4">[FILL: DevOps tool 04]</bdi></li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3 class="skill-cat" data-i18n="skills.cat5">Practices</h3>
+            <ul class="skill-items">
+              <li><bdi data-i18n="skills.cat5.item1">[FILL: Practice 01]</bdi></li>
+              <li><bdi data-i18n="skills.cat5.item2">[FILL: Practice 02]</bdi></li>
+              <li><bdi data-i18n="skills.cat5.item3">[FILL: Practice 03]</bdi></li>
+              <li><bdi data-i18n="skills.cat5.item4">[FILL: Practice 04]</bdi></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 EXPERIENCE (the single light section) ============ -->
+    <section class="section experience on-paper" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index" dir="ltr" data-i18n="experience.index">05 / 06</p>
+          <h2 class="section-title" id="experience-title" data-i18n="experience.title">Experience</h2>
+          <p class="section-desc" data-i18n="experience.desc">Roles, responsibilities and what came out of them.</p>
+        </header>
+
+        <div class="exp-list" data-accordion data-reveal>
+          <article class="exp-item">
+            <h3 class="exp-heading">
+              <button class="exp-trigger" type="button" id="exp-trigger-1" aria-expanded="false" aria-controls="exp-panel-1" aria-label="Role 01 details" data-i18n-attr="aria-label:exp.toggle1">
+                <span class="exp-date" data-i18n="exp.date1">[FILL: Start – End 01]</span>
+                <span class="exp-role-wrap">
+                  <span class="exp-role" data-i18n="exp.role1">[FILL: Role 01]</span>
+                  <span class="exp-org" data-i18n="exp.org1">[FILL: Organisation 01]</span>
+                </span>
+                <span class="exp-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="exp-panel" id="exp-panel-1" role="region" aria-labelledby="exp-trigger-1" aria-hidden="true">
+              <div class="exp-panel-inner">
+                <p class="exp-desc" data-i18n="exp.desc1">[FILL: What you owned, built and shipped — keep it to two lines.]</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <h3 class="exp-heading">
+              <button class="exp-trigger" type="button" id="exp-trigger-2" aria-expanded="false" aria-controls="exp-panel-2" aria-label="Role 02 details" data-i18n-attr="aria-label:exp.toggle2">
+                <span class="exp-date" data-i18n="exp.date2">[FILL: Start – End 02]</span>
+                <span class="exp-role-wrap">
+                  <span class="exp-role" data-i18n="exp.role2">[FILL: Role 02]</span>
+                  <span class="exp-org" data-i18n="exp.org2">[FILL: Organisation 02]</span>
+                </span>
+                <span class="exp-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="exp-panel" id="exp-panel-2" role="region" aria-labelledby="exp-trigger-2" aria-hidden="true">
+              <div class="exp-panel-inner">
+                <p class="exp-desc" data-i18n="exp.desc2">[FILL: What you owned, built and shipped — keep it to two lines.]</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head section-head--contact" data-reveal>
+          <p class="section-index" dir="ltr" data-i18n="contact.index">06 / 06</p>
+          <h2 class="contact-title" id="contact-title" data-i18n="contact.title">Let's talk</h2>
+          <p class="section-desc" data-i18n="contact.desc">Got a backend problem or a role to fill? Send one email.</p>
+        </header>
+
+        <div class="contact-main" data-reveal>
+          <p class="mini-label" data-i18n="contact.emailLabel">Email</p>
+          <div class="contact-email-row">
+            <a class="contact-email" href="#" data-fill="email" dir="ltr" aria-label="Send an email" data-i18n-attr="aria-label:contact.emailAria"><span data-i18n="contact.email">[FILL: Email]</span></a>
+            <button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email address" data-i18n-attr="aria-label:contact.copyAria">
+              <span class="copy-btn-label" data-i18n="contact.copy">Copy email</span>
+              <svg class="copy-icon--copy" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6.5A1.5 1.5 0 0 0 14.5 5h-8A1.5 1.5 0 0 0 5 6.5v8A1.5 1.5 0 0 0 6.5 16H8"/></svg>
+              <svg class="copy-icon--check" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg>
+            </button>
+          </div>
+          <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
+
+          <div class="contact-channels">
+            <h3 class="mini-label" data-i18n="contact.channelsLabel">Elsewhere</h3>
+            <ul class="channel-list">
+              <li>
+                <a class="channel" href="#" data-fill="github-url" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-i18n-attr="aria-label:contact.githubAria">
+                  <span class="channel-label" data-i18n="contact.githubLabel">GitHub</span>
+                  <bdi class="channel-value" dir="ltr" data-i18n="contact.githubValue">[FILL: github.com/username]</bdi>
+                  <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="channel" href="#" data-fill="linkedin-url" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile" data-i18n-attr="aria-label:contact.linkedinAria">
+                  <span class="channel-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+                  <bdi class="channel-value" dir="ltr" data-i18n="contact.linkedinValue">[FILL: linkedin.com/in/username]</bdi>
+                  <svg class="icon icon--flip-rtl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="channel" href="assets/cv.pdf" download aria-label="Download CV as PDF" data-i18n-attr="aria-label:contact.cvAria">
+                  <span class="channel-label" data-i18n="contact.cvLabel">CV</span>
+                  <bdi class="channel-value" dir="ltr" data-i18n="contact.cvValue">assets/cv.pdf</bdi>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-signoff">
+        <span>© <span id="year">2026</span></span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span data-i18n="footer.signoff">Built with care. Let's build something dependable.</span>
+      </p>
+      <a class="text-link" href="#top" data-scroll-link aria-label="Back to top of page" data-i18n-attr="aria-label:footer.topAria">
+        <span data-i18n="footer.backToTop">Back to top</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6.5 10.5 12 5l5.5 5.5"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="i18n.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>

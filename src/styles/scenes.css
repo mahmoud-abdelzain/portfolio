@@ -1,0 +1,235 @@
+/* ==========================================================================
+   SCENES: hero, chrome wordmark, Figma selection box, signature, Lite fallbacks
+   ========================================================================== */
+
+.hero { position: relative; overflow: clip; }
+.hero-inner {
+  position: relative; z-index: 3;
+  width: 100%; max-width: var(--max); margin-inline: auto;
+  min-height: 100svh; padding: calc(var(--header-h) + clamp(.9rem, 3vh, 2.2rem)) var(--gutter) clamp(1.1rem, 3vh, 2rem);
+  display: flex; flex-direction: column;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .65rem;
+  font-family: var(--font-mono); font-size: .74rem; color: var(--text);
+}
+html[lang="ar"] .hero-eyebrow { font-family: var(--font-body); font-size: .88rem; letter-spacing: 0; text-transform: none; }
+.dot-lime { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent-glow); flex: none; }
+.eyebrow-sep { color: var(--muted-soft); }
+.eyebrow-loc { color: var(--muted); }
+
+/* ---------- Hero stage + wordmark ---------- */
+.hero-stage {
+  position: relative; margin-block: auto;
+  padding-block: clamp(1.6rem, 6vh, 3.4rem) clamp(2.2rem, 6vh, 3.6rem);
+  display: flex; flex-direction: column; align-items: center;
+}
+.wordmark-wrap {
+  position: relative; display: inline-block; max-width: 100%;
+  cursor: grab; touch-action: pan-y;
+  user-select: none; -webkit-user-select: none;
+  will-change: transform;
+}
+.wordmark-wrap.is-dragging { cursor: grabbing; }
+.wordmark {
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(.15rem, 1vw, .6rem);
+  text-align: center; font-family: var(--font-display); font-weight: 800; line-height: .82;
+  --wm-fit: 1;
+}
+html[lang="ar"] .wordmark { font-weight: 700; line-height: 1.1; }
+.wm-line {
+  display: flex; align-items: baseline; justify-content: center; white-space: nowrap;
+  font-size: calc(var(--wm-size, 6rem) * var(--wm-fit, 1));
+}
+.wm-line--1 { --wm-size: clamp(3.05rem, 13vw, 11.2rem); }
+.wm-line--2 { --wm-size: clamp(1.7rem, 8.2vw, 6.8rem); font-weight: 600; padding-inline-start: .1em; }
+.wm-line--ar { --wm-size: clamp(4.1rem, 21vw, 16.2rem); line-height: 1.18; padding-block: .1em .06em; }
+html[lang="en"] .wm-line--1 { letter-spacing: -.045em; }
+html[lang="en"] .wm-line--2 { letter-spacing: .115em; }
+.wm-char {
+  display: inline-block; flex: none;
+  background-image: linear-gradient(177deg,
+    var(--chrome-hi) 0%, var(--chrome-1) 16%, var(--chrome-2) 38%,
+    var(--chrome-3) 49%, var(--chrome-4) 52%, var(--chrome-2) 61%,
+    var(--chrome-1) 80%, var(--chrome-3) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 .012em 0 color-mix(in srgb, var(--text) 72%, transparent)) drop-shadow(0 .03em .05em var(--ink));
+}
+.wm-char--space { width: .26em; }
+.wm-char--o { background-image: none; -webkit-text-fill-color: transparent; color: transparent; filter: none; }
+/* Arabic words stay whole inside one span so the letters keep their joined shapes. */
+.wm-char--ar { padding-inline: .02em; }
+.wm-line--ar2 { --wm-size: clamp(2.3rem, 10.5vw, 8.2rem); font-weight: 700; padding-block-start: .04em; }
+html.js .wordmark { visibility: hidden; }
+html.js .wordmark.is-built { visibility: visible; }
+.blob-anchor { display: inline-block; flex: none; width: .56em; height: .78em; margin-inline-start: .05em; align-self: center; }
+html.lite .wm-char--o, html.gl-lost .wm-char--o {
+  background-image: linear-gradient(177deg,
+    var(--chrome-hi) 0%, var(--chrome-1) 16%, var(--chrome-2) 38%,
+    var(--chrome-3) 49%, var(--chrome-4) 52%, var(--chrome-2) 61%,
+    var(--chrome-1) 80%, var(--chrome-3) 100%);
+  filter: drop-shadow(0 .012em 0 color-mix(in srgb, var(--text) 72%, transparent)) drop-shadow(0 .03em .05em var(--ink));
+}
+html.lite .blob-anchor, html.gl-lost .blob-anchor { display: none; }
+
+/* ---------- Figma-style selection box ---------- */
+.figma-box {
+  position: absolute; inset: -12px -11px; z-index: 5;
+  border: 1px solid var(--accent); pointer-events: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.wordmark-wrap.is-dragging .figma-box { box-shadow: 0 0 0 1px var(--accent), 0 0 40px -8px var(--accent-glow); }
+.figma-handle {
+  position: absolute; width: 9px; height: 9px; background: var(--ink);
+  border: 1.5px solid var(--accent); pointer-events: auto; touch-action: none;
+}
+.figma-handle[data-handle="nw"] { inset-block-start: -5px; inset-inline-start: -5px; cursor: nwse-resize; }
+.figma-handle[data-handle="n"] { inset-block-start: -5px; inset-inline-start: 50%; margin-inline-start: -4.5px; cursor: ns-resize; }
+.figma-handle[data-handle="ne"] { inset-block-start: -5px; inset-inline-end: -5px; cursor: nesw-resize; }
+.figma-handle[data-handle="e"] { inset-block-start: 50%; inset-inline-end: -5px; margin-block-start: -4.5px; cursor: ew-resize; }
+.figma-handle[data-handle="se"] { inset-block-end: -5px; inset-inline-end: -5px; cursor: nwse-resize; }
+.figma-handle[data-handle="s"] { inset-block-end: -5px; inset-inline-start: 50%; margin-inline-start: -4.5px; cursor: ns-resize; }
+.figma-handle[data-handle="sw"] { inset-block-end: -5px; inset-inline-start: -5px; cursor: nesw-resize; }
+.figma-handle[data-handle="w"] { inset-block-start: 50%; inset-inline-start: -5px; margin-block-start: -4.5px; cursor: ew-resize; }
+.figma-tag {
+  position: absolute; inset-block-start: 100%; inset-inline-start: 0; margin-block-start: 9px;
+  background: var(--accent); color: var(--ink);
+  font-family: var(--font-mono); font-size: .66rem; font-weight: 600; letter-spacing: 0;
+  padding: .24rem .55rem; border-radius: 2px; white-space: nowrap; pointer-events: none;
+  text-transform: none;
+}
+html.lite .figma-box, html.gl-lost .figma-box { display: none; }
+
+/* ---------- Signature at the lower end of the wordmark ---------- */
+.hero-sig {
+  position: absolute; z-index: 4; pointer-events: none;
+  inset-inline-end: clamp(-1rem, 1vw, .75rem);
+  inset-block-end: clamp(-.7rem, -.4vh, .3rem);
+  width: clamp(6.8rem, 15vw, 11.5rem);
+  color: var(--accent); transform: rotate(-4deg);
+  filter: drop-shadow(0 0 16px var(--accent-glow));
+}
+html[dir="rtl"] .hero-sig { transform: rotate(4deg); inset-inline-end: clamp(-1rem, 1vw, .75rem); }
+.hero-sig .sig-stroke { stroke-width: 2.5; }
+
+/* ---------- Support line + CTAs + bottom row ---------- */
+.hero-support {
+  font-size: clamp(1.05rem, 2.1vw, 1.5rem); line-height: 1.45;
+  color: var(--text); max-width: 32ch; margin-top: .2rem;
+  text-shadow: 0 2px 18px var(--ink);
+}
+html[lang="ar"] .hero-support { line-height: 1.85; max-width: 34ch; font-size: clamp(1rem, 2vw, 1.35rem); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.2rem, 2.6vh, 1.8rem); }
+.hero-spacer { flex: 1 1 auto; min-height: clamp(1.4rem, 6vh, 4rem); }
+.hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.hero-socials { display: flex; align-items: center; gap: .5rem; }
+.hero-socials a {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--glass); color: var(--muted);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: color .2s ease, border-color .2s ease, transform .2s var(--ease-out), background-color .2s ease;
+}
+.hero-socials svg { width: 18px; height: 18px; }
+.hero-socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+.scroll-cue {
+  display: inline-flex; align-items: center; gap: .65rem;
+  font-family: var(--font-mono); font-size: .68rem; color: var(--muted);
+  transition: color .2s ease;
+}
+.scroll-cue:hover { color: var(--text); }
+.scroll-cue-line { position: relative; display: block; width: 46px; height: 1px; background: var(--line); overflow: hidden; }
+.scroll-cue-line i {
+  position: absolute; inset-block: -1px; inset-inline-start: 0; width: 16px; height: 3px;
+  background: var(--accent); border-radius: var(--pill);
+  animation: cueSlide 2.4s var(--ease-travel) infinite;
+}
+html[dir="rtl"] .scroll-cue-line i { inset-inline-start: auto; inset-inline-end: 0; animation-name: cueSlideRtl; }
+@keyframes cueSlide {
+  0% { transform: translateX(-18px); opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(48px); opacity: 0; }
+}
+@keyframes cueSlideRtl {
+  0% { transform: translateX(18px); opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(-48px); opacity: 0; }
+}
+
+/* ---------- CSS tile fallback for Lite mode / reduced motion ---------- */
+.hero-lite-tiles { display: none; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+html.lite .hero-lite-tiles, html.gl-lost .hero-lite-tiles { display: block; }
+.lt {
+  position: absolute; display: grid; place-items: center;
+  min-width: 58px; height: 58px; padding-inline: .7rem;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--glass); color: var(--accent);
+  font-family: var(--font-mono); font-size: .85rem; font-weight: 600;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 14px 34px -14px var(--ink-shadow);
+  transform: rotate(var(--r, 0deg)); opacity: .82;
+}
+.lt-1 { inset-block-start: 15%; inset-inline-start: 4%; --r: -8deg; }
+.lt-2 { inset-block-start: 18%; inset-inline-end: 5%; --r: 7deg; }
+.lt-3 { inset-block-start: 42%; inset-inline-start: 3%; --r: 5deg; }
+.lt-4 { inset-block-start: 45%; inset-inline-end: 4%; --r: -6deg; }
+.lt-5 { inset-block-end: 20%; inset-inline-start: 7%; --r: -4deg; }
+.lt-6 { inset-block-end: 18%; inset-inline-end: 8%; --r: 8deg; }
+.lt-7 { inset-block-start: 61%; inset-inline-start: 5%; --r: 3deg; }
+.lt-8 { inset-block-start: 63%; inset-inline-end: 6%; --r: -5deg; }
+
+/* ---------- Lite ribbon (static SVG) ---------- */
+.ribbon-rail { display: none; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+html.lite .ribbon-rail, html.gl-lost .ribbon-rail { display: block; }
+.ribbon-rail svg { width: 100%; height: 100%; }
+.ribbon-path { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .5; stroke-linecap: round; }
+.ribbon-path--dim { opacity: .26; }
+.ribbon-rail circle { fill: var(--accent); opacity: .8; }
+
+/* ---------- Contact particle text: DOM fallback + reserved space ---------- */
+.contact-space { display: block; width: 100%; height: clamp(8rem, 24vw, 17.5rem); }
+.contact-particle-text {
+  display: none; color: var(--muted);
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(3.1rem, 15vw, 11rem); line-height: .9;
+}
+html[lang="en"] .contact-particle-text { letter-spacing: -.04em; }
+html[lang="ar"] .contact-particle-text { font-weight: 700; line-height: 1.25; font-size: clamp(3.1rem, 16vw, 10rem); }
+html.lite .contact-space, html.gl-lost .contact-space { display: none; }
+html.lite .contact-particle-text, html.gl-lost .contact-particle-text { display: block; }
+
+/* ---------- Hero breakpoints ---------- */
+@media (max-width: 900px) {
+  .hero-sig { inset-inline-end: clamp(.2rem, 3vw, 2rem); width: clamp(7.4rem, 19vw, 11rem); }
+}
+@media (max-width: 640px) {
+  .hero-stage { padding-block: clamp(1.4rem, 5vh, 2.4rem) clamp(2.4rem, 6vh, 3.2rem); }
+  .hero-sig {
+    inset-inline-end: .1rem; inset-block-end: -.55rem;
+    width: clamp(6.8rem, 28vw, 8.6rem);
+  }
+  html[dir="rtl"] .hero-sig { inset-inline-end: 0; inset-block-end: -.55rem; }
+  .figma-handle { display: none; }
+  .figma-box { inset: -8px -7px; }
+  .figma-tag { margin-block-start: 6px; font-size: .6rem; }
+  .hero-support { max-width: 30ch; }
+  .hero-socials a { width: 40px; height: 40px; }
+  .lt { min-width: 44px; height: 44px; font-size: .7rem; padding-inline: .5rem; opacity: .7; }
+  .lt-1 { inset-block-start: 10%; inset-inline-start: 2%; }
+  .lt-2 { inset-block-start: 11%; inset-inline-end: 2%; }
+  .lt-3 { inset-block-start: 30%; inset-inline-start: 1%; }
+  .lt-4 { inset-block-start: 31%; inset-inline-end: 1%; }
+  .lt-5 { inset-block-end: 15%; inset-inline-start: 3%; }
+  .lt-6 { inset-block-end: 14%; inset-inline-end: 3%; }
+  .lt-7, .lt-8 { display: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .figma-handle { display: none; }
+}
+@media (max-height: 620px) and (min-width: 641px) {
+  .hero-stage { padding-block: 1rem 1.2rem; }
+  .hero-spacer { min-height: 1rem; }
+}

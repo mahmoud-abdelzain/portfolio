@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahmoud Abdelzein — Backend Developer</title>
+  <meta name="description" content="Backend developer working in Java and Spring Boot, building REST APIs with SQL databases, secure authentication and automated tests.">
+  <meta name="author" content="Mahmoud Abdelzein">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahmoud Abdelzein">
+  <meta property="og:title" content="Mahmoud Abdelzein — Backend Developer">
+  <meta property="og:description" content="Backend developer working in Java and Spring Boot, building REST APIs with SQL databases, secure authentication and automated tests.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mahmoud Abdelzein — Backend Developer">
+  <meta name="twitter:description" content="Backend developer working in Java and Spring Boot, building REST APIs with SQL databases, secure authentication and automated tests.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230A0A0B'/%3E%3Cpath d='M14 46V18h6l12 17 12-17h6v28h-6V28L32 44 20 28v18z' fill='%23C9F24D'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/sections.css">
+  <link rel="stylesheet" href="/src/styles/scenes.css">
+  <script>
+    /* Resolve language, intro and saved Lite mode before first paint. */
+    (function () {
+      var d = document.documentElement, lang = "en";
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var saved = localStorage.getItem("portfolio-lang");
+        if (q === "ar" || q === "en") lang = q;
+        else if (saved === "ar" || saved === "en") lang = saved;
+        else if ((navigator.language || "").toLowerCase().indexOf("ar") === 0) lang = "ar";
+      } catch (e) {}
+      d.lang = lang;
+      d.dir = lang === "ar" ? "rtl" : "ltr";
+      d.classList.add("js");
+      var reduce = false;
+      try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      var lite = false;
+      try { lite = localStorage.getItem("portfolio-lite") === "1"; } catch (e) {}
+      if (lite || reduce) d.classList.add("lite");
+      if (reduce) d.classList.add("reduced");
+      if (!reduce) {
+        var seen = false;
+        try { seen = sessionStorage.getItem("portfolio-intro-seen") === "1"; } catch (e) {}
+        if (!seen) d.classList.add("intro");
+      }
+      d.classList.add("noscript-off");
+    })();
+  </script>
+  <noscript>
+    <style>.intro-overlay { display: none !important; } .webgl, .dissolve { display: none !important; } .contact-space { display: none !important; } .contact-particle-text { display: block !important; } .hero-lite-tiles { display: block !important; } [data-reveal] { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mahmoud Abdelzein",
+    "alternateName": "محمود عبد الزين",
+    "jobTitle": "Backend Developer",
+    "email": "mailto:mahmoudabdelzain1@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Alexandria", "addressCountry": "EG" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Alamein International University" },
+    "knowsAbout": ["Java", "Spring Boot", "REST APIs", "SQL", "PostgreSQL"],
+    "knowsLanguage": ["ar", "en"],
+    "sameAs": [
+      "https://github.com/mahmoud-abdelzain",
+      "https://linkedin.com/in/mahmoud-abdel-zain-983064430"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+  <!-- Intro: signature draws itself, then fades to the hero (first load only). -->
+  <div class="intro-overlay" id="intro" aria-hidden="true">
+    <div class="intro-sig" id="introSig"></div>
+  </div>
+
+  <!-- One persistent WebGL canvas for every 3D scene. -->
+  <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-shell">
+      <a class="brand" href="#home" data-nav data-i18n-attr="aria-label:nav.brandAria" aria-label="Mahmoud Abdelzein — back to top">
+        <span class="brand-mono" id="brandMono">MA</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.aria">
+        <a href="#home" data-nav data-i18n="nav.home">Home</a>
+        <a href="#projects" data-nav data-i18n="nav.projects">Projects</a>
+        <a href="#about" data-nav data-i18n="nav.about">About</a>
+        <a href="#services" data-nav data-i18n="nav.services">Services</a>
+        <a href="#experience" data-nav data-i18n="nav.experience">Experience</a>
+        <a href="#contact" data-nav data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" data-i18n="nav.lang" data-i18n-attr="aria-label:nav.langAria" aria-label="Switch language to Arabic">عربي</button>
+        <a class="btn btn--accent btn--sm nav-cta" href="#contact" data-nav data-i18n="nav.letsTalk">Let's talk</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-i18n-attr="aria-label:nav.menuOpen">
+          <span class="menu-btn-label" data-i18n="nav.menuAria">Menu</span>
+          <span class="menu-btn-bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  </header>
+
+  <!-- Mobile full-screen menu -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-inner">
+      <nav class="mobile-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menuAria">
+        <a href="#home" data-nav><span class="mn-num">00</span><span data-i18n="nav.home">Home</span></a>
+        <a href="#projects" data-nav><span class="mn-num">01</span><span data-i18n="nav.projects">Projects</span></a>
+        <a href="#about" data-nav><span class="mn-num">02</span><span data-i18n="nav.about">About</span></a>
+        <a href="#services" data-nav><span class="mn-num">03</span><span data-i18n="nav.services">Services</span></a>
+        <a href="#experience" data-nav><span class="mn-num">04</span><span data-i18n="nav.experience">Experience</span></a>
+        <a href="#contact" data-nav><span class="mn-num">05</span><span data-i18n="nav.contact">Contact</span></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <a class="btn btn--accent" href="#contact" data-nav data-i18n="nav.letsTalk">Let's talk</a>
+        <div class="menu-socials">
+          <a href="https://github.com/mahmoud-abdelzain" target="_blank" rel="noopener" data-config-link="github" aria-label="GitHub profile (opens in a new tab)" data-i18n-attr="aria-label:hero.githubAria">GitHub</a>
+          <a href="https://linkedin.com/in/mahmoud-abdel-zain-983064430" target="_blank" rel="noopener" data-config-link="linkedin" aria-label="LinkedIn profile (opens in a new tab)" data-i18n-attr="aria-label:hero.linkedinAria">LinkedIn</a>
+          <a href="mailto:mahmoudabdelzain1@gmail.com" data-config-link="email" aria-label="Email Mahmoud Abdelzein" data-i18n-attr="aria-label:hero.emailAria">Email</a>
+        </div>
+        <button class="lite-toggle" type="button" data-lite-toggle aria-pressed="false" data-i18n="nav.lite" data-i18n-attr="aria-label:nav.liteAria">Lite mode</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ================= 00 HERO ================= -->
+    <section class="hero" id="home" aria-labelledby="heroTitle" data-scene="hero">
+      <div class="hero-inner">
+        <p class="eyebrow hero-eyebrow" data-hero-item>
+          <span class="dot-lime" aria-hidden="true"></span>
+          <span data-i18n="hero.eyebrow">Backend Developer</span>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="eyebrow-loc" data-i18n="hero.location">Alexandria, Egypt</span>
+        </p>
+
+        <div class="hero-stage" data-hero-item>
+          <div class="wordmark-wrap" id="wordmarkWrap" aria-hidden="false">
+            <h1 class="wordmark" id="heroTitle" aria-label="Mahmoud Abdelzein" data-i18n-attr="aria-label:hero.wordmarkAria">Mahmoud Abdelzein</h1>
+            <div class="figma-box" id="figmaBox" aria-hidden="true">
+              <span class="figma-handle" data-handle="nw"></span>
+              <span class="figma-handle" data-handle="n"></span>
+              <span class="figma-handle" data-handle="ne"></span>
+              <span class="figma-handle" data-handle="e"></span>
+              <span class="figma-handle" data-handle="se"></span>
+              <span class="figma-handle" data-handle="s"></span>
+              <span class="figma-handle" data-handle="sw"></span>
+              <span class="figma-handle" data-handle="w"></span>
+              <span class="figma-tag" data-i18n="hero.drag">Drag me</span>
+            </div>
+          </div>
+          <div class="hero-sig" id="heroSig" aria-hidden="true"></div>
+        </div>
+
+        <p class="hero-support" data-i18n-html="hero.support" data-hero-item>I build REST APIs and the data behind them, in Java and Spring Boot.</p>
+
+        <div class="hero-ctas" data-hero-item>
+          <a class="btn btn--accent" href="#projects" data-nav data-i18n="hero.viewWork">View work</a>
+          <a class="btn btn--ghost" href="/assets/cv.pdf" download data-config-link="cv" data-i18n="hero.downloadCv">Download CV</a>
+        </div>
+
+        <div class="hero-spacer" aria-hidden="true"></div>
+
+        <div class="hero-bottom" data-hero-item>
+          <ul class="hero-socials" aria-label="Profiles and contact" data-i18n-attr="aria-label:hero.socialsAria">
+            <li>
+              <a href="https://github.com/mahmoud-abdelzain" target="_blank" rel="noopener" data-config-link="github" aria-label="GitHub profile (opens in a new tab)" data-i18n-attr="aria-label:hero.githubAria">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.2-6-2.7M15 21v-3.4a2.9 2.9 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.7 5.5 3 5.5 3a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.4c0 4.7 2.8 5.7 5.5 6a2.9 2.9 0 0 0-.8 2.2V21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/mahmoud-abdel-zain-983064430" target="_blank" rel="noopener" data-config-link="linkedin" aria-label="LinkedIn profile (opens in a new tab)" data-i18n-attr="aria-label:hero.linkedinAria">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5v10M5.5 5.2v.1M10.5 18.5v-10M10.5 13.2c0-2.6 1.6-4.2 3.8-4.2 2.1 0 3.7 1.4 3.7 4.3v5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:mahmoudabdelzain1@gmail.com" data-config-link="email" aria-label="Email Mahmoud Abdelzein" data-i18n-attr="aria-label:hero.emailAria">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+          </ul>
+          <a class="scroll-cue" href="#projects" data-nav>
+            <span class="scroll-cue-line" aria-hidden="true"><i></i></span>
+            <span data-i18n="hero.scroll">Scroll to explore</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- CSS-only tile fallback for Lite mode / reduced motion -->
+      <div class="hero-lite-tiles" aria-hidden="true">
+        <span class="lt lt-1">DB</span>
+        <span class="lt lt-2">{ }</span>
+        <span class="lt lt-3">&gt;_</span>
+        <span class="lt lt-4">API</span>
+        <span class="lt lt-5">JWT</span>
+        <span class="lt lt-6">⇄</span>
+        <span class="lt lt-7">▣</span>
+        <span class="lt lt-8">⑂</span>
+      </div>
+    </section>
+
+    <!-- ================= 01 PROJECTS ================= -->
+    <section class="projects" id="projects" aria-labelledby="workTitle">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="sec-index"><bdi dir="ltr" data-i18n="work.index">01 / 05</bdi></p>
+          <p class="script script--accent" data-i18n="work.script">Things I built</p>
+          <h2 class="sec-title" id="workTitle"><span data-i18n="work.title">Selected projects</span><span class="title-dot" aria-hidden="true">.</span></h2>
+        </header>
+
+        <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Selected projects carousel" data-i18n-attr="aria-label:work.carouselAria" tabindex="0">
+          <div class="carousel-stage" id="carouselStage">
+
+            <!-- Project 01 -->
+            <article class="project-card" data-card="0" aria-labelledby="cardT1">
+              <div class="card-media media-slot" data-media="project1">
+                <img class="media-img" data-asset="/assets/projects/taskflow-api.jpg" alt="TaskFlow API project image" data-i18n-attr="alt:work.imgAlt1" loading="lazy" decoding="async" width="1280" height="720">
+                <span class="media-fallback">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 17h38M12 24h10M12 29h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span class="media-fallback-label" data-i18n="work.media">Project screenshot, 16:9</span>
+                  <span class="media-fallback-note">16:9</span>
+                </span>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <span class="card-num" aria-hidden="true">01</span>
+                  <h3 class="card-title" id="cardT1" data-i18n-html="work.p1.title">TaskFlow API</h3>
+                </div>
+                <p class="card-scope" data-i18n-html="work.p1.scope">REST API for team task management</p>
+                <ul class="tag-row">
+                  <li class="tag" data-i18n-html="work.p1.tag1">Java 17</li>
+                  <li class="tag" data-i18n-html="work.p1.tag2">Spring Boot</li>
+                  <li class="tag" data-i18n-html="work.p1.tag3">PostgreSQL</li>
+                </ul>
+                <ul class="metric-row">
+                  <li class="metric" data-i18n-html="work.p1.metric1">40+ endpoints</li>
+                  <li class="metric" data-i18n-html="work.p1.metric2">85% line coverage</li>
+                  <li class="metric" data-i18n-html="work.p1.metric3">docker compose up</li>
+                </ul>
+                <dl class="par-grid">
+                  <div class="par"><dt data-i18n="work.p1.problemLabel">Problem</dt><dd data-i18n-html="work.p1.problem">Small teams tracked work in spreadsheets with no access control.</dd></div>
+                  <div class="par"><dt data-i18n="work.p1.approachLabel">Approach</dt><dd data-i18n-html="work.p1.approach">Spring Boot REST API with JWT login and admin, manager and member roles.</dd></div>
+                  <div class="par"><dt data-i18n="work.p1.resultLabel">Result</dt><dd data-i18n-html="work.p1.result">40+ documented endpoints at 85% line coverage, running locally with one docker compose up.</dd></div>
+                </dl>
+                <button class="card-open" type="button" data-open-project="0" aria-label="Open TaskFlow API details" data-i18n-attr="aria-label:work.openAria1">
+                  <span data-i18n="work.view">View project</span>
+                  <svg class="icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 02 -->
+            <article class="project-card" data-card="1" aria-labelledby="cardT2">
+              <div class="card-media media-slot" data-media="project2">
+                <img class="media-img" data-asset="/assets/projects/stockpilot.jpg" alt="StockPilot project image" data-i18n-attr="alt:work.imgAlt2" loading="lazy" decoding="async" width="1280" height="720">
+                <span class="media-fallback">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 17h38M12 24h10M12 29h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span class="media-fallback-label" data-i18n="work.media">Project screenshot, 16:9</span>
+                  <span class="media-fallback-note">16:9</span>
+                </span>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <span class="card-num" aria-hidden="true">02</span>
+                  <h3 class="card-title" id="cardT2" data-i18n-html="work.p2.title">StockPilot</h3>
+                </div>
+                <p class="card-scope" data-i18n-html="work.p2.scope">Inventory and reservation service</p>
+                <ul class="tag-row">
+                  <li class="tag" data-i18n-html="work.p2.tag1">Java 17</li>
+                  <li class="tag" data-i18n-html="work.p2.tag2">Spring Boot</li>
+                  <li class="tag" data-i18n-html="work.p2.tag3">PostgreSQL</li>
+                </ul>
+                <ul class="metric-row">
+                  <li class="metric" data-i18n-html="work.p2.metric1">0 oversells at 50 threads</li>
+                  <li class="metric" data-i18n-html="work.p2.metric2">~8x faster cached reads</li>
+                  <li class="metric" data-i18n-html="work.p2.metric3">Testcontainers</li>
+                </ul>
+                <dl class="par-grid">
+                  <div class="par"><dt data-i18n="work.p2.problemLabel">Problem</dt><dd data-i18n-html="work.p2.problem">Concurrent reservations were overselling stock.</dd></div>
+                  <div class="par"><dt data-i18n="work.p2.approachLabel">Approach</dt><dd data-i18n-html="work.p2.approach">An append-only stock ledger; each reservation in one transaction; optimistic locking rejects conflicting updates.</dd></div>
+                  <div class="par"><dt data-i18n="work.p2.resultLabel">Result</dt><dd data-i18n-html="work.p2.result">Zero oversells under a 50-thread concurrent load test; catalog reads served roughly 8x faster from cache.</dd></div>
+                </dl>
+                <button class="card-open" type="button" data-open-project="1" aria-label="Open StockPilot details" data-i18n-attr="aria-label:work.openAria2">
+                  <span data-i18n="work.view">View project</span>
+                  <svg class="icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 03 -->
+            <article class="project-card" data-card="2" aria-labelledby="cardT3">
+              <div class="card-media media-slot" data-media="project3">
+                <img class="media-img" data-asset="/assets/projects/batchlift.jpg" alt="BatchLift project image" data-i18n-attr="alt:work.imgAlt3" loading="lazy" decoding="async" width="1280" height="720">
+                <span class="media-fallback">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 17h38M12 24h10M12 29h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span class="media-fallback-label" data-i18n="work.media">Project screenshot, 16:9</span>
+                  <span class="media-fallback-note">16:9</span>
+                </span>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <span class="card-num" aria-hidden="true">03</span>
+                  <h3 class="card-title" id="cardT3" data-i18n-html="work.p3.title">BatchLift</h3>
+                </div>
+                <p class="card-scope" data-i18n-html="work.p3.scope">CSV to PostgreSQL ETL command-line tool</p>
+                <ul class="tag-row">
+                  <li class="tag" data-i18n-html="work.p3.tag1">Java 17</li>
+                  <li class="tag" data-i18n-html="work.p3.tag2">JDBC</li>
+                  <li class="tag" data-i18n-html="work.p3.tag3">PostgreSQL</li>
+                </ul>
+                <ul class="metric-row">
+                  <li class="metric" data-i18n-html="work.p3.metric1">250,000 rows</li>
+                  <li class="metric" data-i18n-html="work.p3.metric2">under 2 minutes</li>
+                  <li class="metric" data-i18n-html="work.p3.metric3">idempotent upserts</li>
+                </ul>
+                <dl class="par-grid">
+                  <div class="par"><dt data-i18n="work.p3.problemLabel">Problem</dt><dd data-i18n-html="work.p3.problem">Supplier CSV files were imported by hand and failed without explanation.</dd></div>
+                  <div class="par"><dt data-i18n="work.p3.approachLabel">Approach</dt><dd data-i18n-html="work.p3.approach">A Java CLI that validates each file, loads it into PostgreSQL, and writes a per-row error report.</dd></div>
+                  <div class="par"><dt data-i18n="work.p3.resultLabel">Result</dt><dd data-i18n-html="work.p3.result">A 250,000-row import that took hours by hand now finishes in under two minutes, with a full audit trail.</dd></div>
+                </dl>
+                <button class="card-open" type="button" data-open-project="2" aria-label="Open BatchLift details" data-i18n-attr="aria-label:work.openAria3">
+                  <span data-i18n="work.view">View project</span>
+                  <svg class="icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="car-foot">
+          <button class="round-btn" id="carPrev" type="button" aria-label="Previous project" data-i18n-attr="aria-label:work.prev">
+            <svg class="icon-dir icon-dir--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="car-count" id="carCount" aria-live="polite">01 / 03</p>
+          <p class="car-hint" data-i18n="work.hint">Drag, scroll sideways or use the arrow keys</p>
+          <button class="round-btn" id="carNext" type="button" aria-label="Next project" data-i18n-attr="aria-label:work.next">
+            <svg class="icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <p class="more-line" data-reveal>
+          <a class="text-link" href="https://github.com/mahmoud-abdelzain" target="_blank" rel="noopener" data-config-link="github" data-i18n-attr="aria-label:work.moreAria"><span data-i18n-html="work.more">More on GitHub</span>
+            <svg class="icon-dir icon-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 02 ABOUT + 03 SKILLS ================= -->
+    <section class="about" id="about" aria-labelledby="aboutTitle" data-scene="about">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-copy">
+            <header class="sec-head" data-reveal>
+              <p class="sec-index"><bdi dir="ltr" data-i18n="about.index">02 / 05</bdi></p>
+              <p class="script script--accent" data-i18n="about.script">Hello!</p>
+              <h2 class="sec-title" id="aboutTitle"><span data-i18n="about.title">About me</span><span class="title-dot" aria-hidden="true">.</span></h2>
+            </header>
+            <div class="about-text">
+              <p data-reveal data-i18n="about.p1">I'm a backend developer based in Alexandria, Egypt. I'm a first-year Computer Science student at Alamein International University.</p>
+              <p data-reveal data-i18n="about.p2">I build REST APIs in Java and Spring Boot, with SQL databases, secure login and automated tests.</p>
+              <p data-reveal data-i18n="about.p3">Right now I'm learning [FILL: what you are learning now].</p>
+              <p data-reveal data-i18n="about.p4">Outside work, I do competitive programming (ICPC, Codeforces) and edit short videos.</p>
+            </div>
+            <div class="facts" data-reveal>
+              <h3 class="mini-title" data-i18n="about.factsTitle">Quick facts</h3>
+              <dl class="facts-list">
+                <div class="fact"><dt data-i18n="about.factLocationLabel">Location</dt><dd data-i18n="about.factLocation">Alexandria, Egypt</dd></div>
+                <div class="fact"><dt data-i18n="about.factStudyLabel">Studying</dt><dd data-i18n="about.factStudy">BSc Computer Science, Alamein International University (first year)</dd></div>
+                <div class="fact"><dt data-i18n="about.factLangLabel">Languages</dt><dd data-i18n="about.factLang">Arabic (native), English (working toward B1)</dd></div>
+                <div class="fact"><dt data-i18n="about.factInterestsLabel">Interests</dt><dd data-i18n="about.factInterests">Competitive programming, short-form video editing</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="about-visual" data-reveal>
+            <!-- Static SVG ribbon for Lite mode / reduced motion -->
+            <div class="ribbon-rail" aria-hidden="true">
+              <svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice">
+                <path class="ribbon-path" d="M-20 90 C 90 20, 150 190, 250 150 S 380 60, 440 150" />
+                <path class="ribbon-path ribbon-path--dim" d="M-20 240 C 100 180, 170 340, 280 300 S 390 220, 440 300" />
+                <path class="ribbon-path" d="M-20 420 C 80 360, 180 500, 270 460 S 380 390, 440 470" />
+                <circle cx="250" cy="150" r="5" /><circle cx="280" cy="300" r="5" /><circle cx="270" cy="460" r="5" />
+              </svg>
+            </div>
+            <div class="station-card" id="stationCard">
+              <p class="station-count"><bdi dir="ltr"><span id="stationIndex">01</span> / 03</bdi></p>
+              <p class="station-name" id="stationName" data-i18n="about.station1">About me</p>
+              <p class="station-text" id="stationText" data-i18n-html="about.stationText1">Alexandria, Egypt</p>
+            </div>
+            <figure class="portrait-slot media-slot" data-media="portrait">
+              <span class="portrait-lite-art" aria-hidden="true"><i></i></span>
+              <img class="media-img" data-asset="/assets/portrait.jpg" alt="[FILL: portrait alt text]" data-i18n-attr="alt:about.portraitAlt" loading="lazy" decoding="async" width="800" height="1000">
+              <figcaption class="media-fallback">
+                <span class="media-fallback-label" data-i18n="about.portraitSlot">Portrait photo, 4:5</span>
+                <span class="media-fallback-note" data-i18n="about.portraitCaption">[FILL: portrait photo, 4:5]</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Journey timeline -->
+        <div class="journey" id="journeyTimeline" role="group" aria-label="Journey timeline" data-i18n-attr="aria-label:about.timelineAria">
+          <p class="journey-hint" data-i18n="about.timelineHint">Pick a station to travel to it</p>
+          <ol class="journey-list">
+            <li><button class="journey-btn is-active" type="button" data-station="0" aria-current="step" aria-label="Go to station 1: About me" data-i18n-attr="aria-label:about.stationAria1"><span class="journey-num">01</span><span class="journey-name" data-i18n="about.station1">About me</span></button></li>
+            <li><button class="journey-btn" type="button" data-station="1" aria-label="Go to station 2: Skills" data-i18n-attr="aria-label:about.stationAria2"><span class="journey-num">02</span><span class="journey-name" data-i18n="about.station2">Skills</span></button></li>
+            <li><button class="journey-btn" type="button" data-station="2" aria-label="Go to station 3: Education" data-i18n-attr="aria-label:about.stationAria3"><span class="journey-num">03</span><span class="journey-name" data-i18n="about.station3">Education</span></button></li>
+          </ol>
+          <span class="journey-bar" aria-hidden="true"><i id="journeyFill"></i></span>
+          <p class="journey-count" id="journeyCount">01 / 03</p>
+        </div>
+
+        <!-- Skills -->
+        <div class="skills" id="skills" aria-labelledby="skillsTitle">
+          <header class="sec-head sec-head--sm" data-reveal>
+            <p class="script script--accent" data-i18n="skills.script">Toolbox</p>
+            <h3 class="sec-title sec-title--h3" id="skillsTitle"><span data-i18n="skills.title">Skills</span><span class="title-dot" aria-hidden="true">.</span></h3>
+          </header>
+          <dl class="skills-grid">
+            <div class="skill-group" data-reveal><dt data-i18n="skills.g1">Languages</dt><dd data-i18n-html="skills.g1Items">Java, SQL, Python, Bash</dd></div>
+            <div class="skill-group" data-reveal><dt data-i18n="skills.g2">Frameworks</dt><dd data-i18n-html="skills.g2Items">Spring Boot, Spring MVC, Spring Data JPA, Spring Security, Hibernate, JUnit 5, Mockito, REST APIs, microservices architecture</dd></div>
+            <div class="skill-group" data-reveal><dt data-i18n="skills.g3">Databases</dt><dd data-i18n-html="skills.g3Items">PostgreSQL, MySQL, Redis, Flyway schema migrations, query tuning and indexing</dd></div>
+            <div class="skill-group" data-reveal><dt data-i18n="skills.g4">Infrastructure and DevOps</dt><dd data-i18n-html="skills.g4Items">Docker, Docker Compose, Git, GitHub, GitHub Actions, CI/CD, Maven, Linux, Nginx</dd></div>
+            <div class="skill-group skill-group--wide" data-reveal><dt data-i18n="skills.g5">Practices</dt><dd data-i18n-html="skills.g5Items">OOP and design patterns, data structures and algorithms, layered architecture, unit and integration testing, API documentation (OpenAPI), code review, Agile and Scrum</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 SERVICES ================= -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="sec-index"><bdi dir="ltr" data-i18n="svc.index">03 / 05</bdi></p>
+          <p class="script script--accent" data-i18n="svc.script">What I do</p>
+          <h2 class="sec-title" id="servicesTitle"><span data-i18n="svc.title">What I build</span><span class="title-dot" aria-hidden="true">.</span></h2>
+          <p class="sec-desc" data-i18n="svc.desc">What I can build for a team.</p>
+        </header>
+
+        <div class="svc-stage" id="svcStage" role="region" aria-roledescription="carousel" aria-label="Services carousel" data-i18n-attr="aria-label:svc.stageAria" tabindex="0">
+
+          <!-- Service 1 -->
+          <article class="svc-slide is-active" data-slide="0" data-svc="1" aria-labelledby="svcT1">
+            <div class="svc-copy">
+              <p class="svc-num" aria-hidden="true"><bdi dir="ltr">01 <span>/ 04</span></bdi></p>
+              <h3 class="svc-title" id="svcT1" data-i18n-html="svc.s1.title">APIs &amp; backend services</h3>
+              <p class="svc-desc" data-i18n-html="svc.s1.desc">Backend services built as REST APIs, secured and documented.</p>
+              <ul class="svc-items">
+                <li data-i18n-html="svc.s1.i1">REST APIs</li>
+                <li data-i18n-html="svc.s1.i2">JWT login and role-based access</li>
+                <li data-i18n-html="svc.s1.i3">OpenAPI documentation</li>
+              </ul>
+            </div>
+            <div class="svc-demo demo" data-demo="1" role="group" aria-label="Demo: an API request moving from client to API to database" data-i18n-attr="aria-label:svc.d1.aria">
+              <div class="demo-head"><span class="demo-badge" data-i18n="svc.demoBadge">Demo</span><span class="demo-note" data-i18n="svc.demoNote">Simulated data</span></div>
+              <div class="demo-body">
+                <div class="flow" id="apiFlow">
+                  <div class="flow-node" data-step="1"><span class="flow-ico" aria-hidden="true">▭</span><span data-i18n="svc.d1.client">Client</span></div>
+                  <span class="flow-line" aria-hidden="true"><i></i></span>
+                  <div class="flow-node" data-step="2"><span class="flow-ico" aria-hidden="true">{ }</span><span data-i18n="svc.d1.api">API</span></div>
+                  <span class="flow-line" aria-hidden="true"><i></i></span>
+                  <div class="flow-node" data-step="3"><span class="flow-ico" aria-hidden="true">⛁</span><span data-i18n="svc.d1.db">Database</span></div>
+                </div>
+                <div class="demo-controls">
+                  <button class="demo-btn" type="button" data-demo-run="1" data-i18n="svc.d1.send">Send request</button>
+                  <output class="demo-status" id="demo1Status" aria-live="polite" data-i18n="svc.d1.idle">Ready</output>
+                </div>
+              </div>
+              <p class="demo-hint" data-i18n="svc.d1.hint">A simulated request. Press the button to send it again.</p>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="svc-slide" data-slide="1" data-svc="2" aria-labelledby="svcT2" hidden>
+            <div class="svc-copy">
+              <p class="svc-num" aria-hidden="true"><bdi dir="ltr">02 <span>/ 04</span></bdi></p>
+              <h3 class="svc-title" id="svcT2" data-i18n-html="svc.s2.title">Database design &amp; optimisation</h3>
+              <p class="svc-desc" data-i18n-html="svc.s2.desc">PostgreSQL and MySQL data models, built and tuned for real workloads.</p>
+              <ul class="svc-items">
+                <li data-i18n-html="svc.s2.i1">PostgreSQL and MySQL schemas</li>
+                <li data-i18n-html="svc.s2.i2">Flyway migrations</li>
+                <li data-i18n-html="svc.s2.i3">Query tuning and indexing</li>
+              </ul>
+            </div>
+            <div class="svc-demo demo" data-demo="2" role="group" aria-label="Demo: a schema graph. Hover or focus a table to see its relations." data-i18n-attr="aria-label:svc.d2.aria">
+              <div class="demo-head"><span class="demo-badge" data-i18n="svc.demoBadge">Demo</span><span class="demo-note" data-i18n="svc.demoNote">Simulated data</span></div>
+              <div class="demo-body">
+                <div class="schema" id="schemaGraph">
+                  <svg class="schema-edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="schema-edge" data-rel="users" x1="26" y1="25" x2="62" y2="46" />
+                    <line class="schema-edge" data-rel="items" x1="66" y1="62" x2="44" y2="76" />
+                  </svg>
+                  <button class="schema-node" type="button" data-node="users" aria-label="users table, one to many with orders" data-i18n-attr="aria-label:svc.d2.usersAria"><bdi dir="ltr"><b>users</b><code>id · name · email</code></bdi></button>
+                  <button class="schema-node" type="button" data-node="orders" aria-label="orders table, many to one with users and one to many with order_items" data-i18n-attr="aria-label:svc.d2.ordersAria"><bdi dir="ltr"><b>orders</b><code>id · user_id · status</code></bdi></button>
+                  <button class="schema-node" type="button" data-node="items" aria-label="order_items table, many to one with orders" data-i18n-attr="aria-label:svc.d2.itemsAria"><bdi dir="ltr"><b>order_items</b><code>id · order_id · qty</code></bdi></button>
+                </div>
+                <p class="demo-status demo-status--line" id="demo2Status">users 1 — ∞ orders</p>
+              </div>
+              <p class="demo-hint" data-i18n="svc.d2.hint">Hover or focus a table to trace its relations.</p>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="svc-slide" data-slide="2" data-svc="3" aria-labelledby="svcT3" hidden>
+            <div class="svc-copy">
+              <p class="svc-num" aria-hidden="true"><bdi dir="ltr">03 <span>/ 04</span></bdi></p>
+              <h3 class="svc-title" id="svcT3" data-i18n-html="svc.s3.title">Integrations &amp; automation</h3>
+              <p class="svc-desc" data-i18n-html="svc.s3.desc">CSV and ETL pipelines that load data safely and repeatably.</p>
+              <ul class="svc-items">
+                <li data-i18n-html="svc.s3.i1">CSV and ETL imports</li>
+                <li data-i18n-html="svc.s3.i2">Idempotent upserts with retries</li>
+                <li data-i18n-html="svc.s3.i3">Scheduled containerised jobs</li>
+              </ul>
+            </div>
+            <div class="svc-demo demo" data-demo="3" role="group" aria-label="Demo: a data batch moving through validate, transform and load" data-i18n-attr="aria-label:svc.d3.aria">
+              <div class="demo-head"><span class="demo-badge" data-i18n="svc.demoBadge">Demo</span><span class="demo-note" data-i18n="svc.demoNote">Simulated data</span></div>
+              <div class="demo-body">
+                <ol class="etl" id="etlFlow">
+                  <li class="etl-step" data-step="1"><span class="etl-dot" aria-hidden="true"></span><span class="etl-name" data-i18n="svc.d3.validate">Validate</span></li>
+                  <li class="etl-step" data-step="2"><span class="etl-dot" aria-hidden="true"></span><span class="etl-name" data-i18n="svc.d3.transform">Transform</span></li>
+                  <li class="etl-step" data-step="3"><span class="etl-dot" aria-hidden="true"></span><span class="etl-name" data-i18n="svc.d3.load">Load</span></li>
+                </ol>
+                <div class="etl-stats">
+                  <div class="stat"><span class="stat-label" data-i18n="svc.d3.rowsLabel">Rows read</span><output class="stat-value" id="etlRows">0</output></div>
+                  <div class="stat"><span class="stat-label" data-i18n="svc.d3.loadedLabel">Loaded</span><output class="stat-value" id="etlLoaded">0</output></div>
+                  <div class="stat"><span class="stat-label" data-i18n="svc.d3.rejectedLabel">Rejected</span><output class="stat-value stat-value--warn" id="etlRejected">0</output></div>
+                </div>
+                <div class="demo-controls">
+                  <button class="demo-btn" type="button" data-demo-run="3" data-i18n="svc.d3.run">Run batch</button>
+                  <output class="demo-status" id="demo3Status" aria-live="polite"></output>
+                </div>
+              </div>
+              <p class="demo-hint" data-i18n="svc.d3.hint">A simulated batch. No real data is loaded.</p>
+            </div>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="svc-slide" data-slide="3" data-svc="4" aria-labelledby="svcT4" hidden>
+            <div class="svc-copy">
+              <p class="svc-num" aria-hidden="true"><bdi dir="ltr">04 <span>/ 04</span></bdi></p>
+              <h3 class="svc-title" id="svcT4" data-i18n-html="svc.s4.title">Deployment &amp; reliability</h3>
+              <p class="svc-desc" data-i18n-html="svc.s4.desc">Containers, pipelines and servers that keep a service running.</p>
+              <ul class="svc-items">
+                <li data-i18n-html="svc.s4.i1">Docker and Docker Compose</li>
+                <li data-i18n-html="svc.s4.i2">GitHub Actions CI/CD</li>
+                <li data-i18n-html="svc.s4.i3">Nginx and Linux</li>
+              </ul>
+            </div>
+            <div class="svc-demo demo" data-demo="4" role="group" aria-label="Demo: a deployment pipeline running build, test, package and deploy" data-i18n-attr="aria-label:svc.d4.aria">
+              <div class="demo-head"><span class="demo-badge" data-i18n="svc.demoBadge">Demo</span><span class="demo-note" data-i18n="svc.demoNote">Simulated data</span></div>
+              <div class="demo-body">
+                <ol class="pipe" id="pipeFlow">
+                  <li class="pipe-step" data-step="1"><span class="pipe-dot" aria-hidden="true"></span><span class="pipe-name" data-i18n="svc.d4.build">Build</span><span class="pipe-state" data-i18n="svc.d4.idle">Idle</span></li>
+                  <li class="pipe-step" data-step="2"><span class="pipe-dot" aria-hidden="true"></span><span class="pipe-name" data-i18n="svc.d4.test">Test</span><span class="pipe-state" data-i18n="svc.d4.idle">Idle</span></li>
+                  <li class="pipe-step" data-step="3"><span class="pipe-dot" aria-hidden="true"></span><span class="pipe-name" data-i18n="svc.d4.package">Package</span><span class="pipe-state" data-i18n="svc.d4.idle">Idle</span></li>
+                  <li class="pipe-step" data-step="4"><span class="pipe-dot" aria-hidden="true"></span><span class="pipe-name" data-i18n="svc.d4.deploy">Deploy</span><span class="pipe-state" data-i18n="svc.d4.idle">Idle</span></li>
+                </ol>
+                <div class="demo-controls">
+                  <button class="demo-btn" type="button" data-demo-run="4" id="pipeRun" data-i18n="svc.d4.run">Run pipeline</button>
+                  <output class="demo-status" id="demo4Status" aria-live="polite"></output>
+                </div>
+              </div>
+              <p class="demo-hint" data-i18n="svc.d4.hint">A simulated pipeline. No deployment happens.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="svc-foot" role="group" aria-label="Services pager" data-i18n-attr="aria-label:svc.pagerAria">
+          <button class="round-btn" id="svcPrev" type="button" aria-label="Previous service" data-i18n-attr="aria-label:svc.prev">
+            <svg class="icon-dir icon-dir--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ol class="svc-dots" id="svcDots">
+            <li><button class="svc-dot is-active" type="button" data-slide-to="0" aria-label="Show service 1: APIs and backend services" data-i18n-attr="aria-label:svc.dot1" aria-current="true"><span>01</span></button></li>
+            <li><button class="svc-dot" type="button" data-slide-to="1" aria-label="Show service 2: Database design and optimisation" data-i18n-attr="aria-label:svc.dot2"><span>02</span></button></li>
+            <li><button class="svc-dot" type="button" data-slide-to="2" aria-label="Show service 3: Integrations and automation" data-i18n-attr="aria-label:svc.dot3"><span>03</span></button></li>
+            <li><button class="svc-dot" type="button" data-slide-to="3" aria-label="Show service 4: Deployment and reliability" data-i18n-attr="aria-label:svc.dot4"><span>04</span></button></li>
+          </ol>
+          <button class="round-btn" id="svcNext" type="button" aria-label="Next service" data-i18n-attr="aria-label:svc.next">
+            <svg class="icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="svc-count" id="svcCount" aria-live="polite">01 / 04</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 EXPERIENCE (LIGHT) ================= -->
+    <section class="experience" id="experience" aria-labelledby="expTitle">
+      <div class="sheet" id="expSheet">
+        <div class="wrap">
+          <header class="sec-head" data-reveal>
+            <p class="sec-index"><bdi dir="ltr" data-i18n="exp.index">04 / 05</bdi></p>
+            <p class="script" data-i18n="exp.script">My journey</p>
+            <h2 class="sec-title" id="expTitle"><span data-i18n="exp.title">Experience</span><span class="title-dot" aria-hidden="true">.</span></h2>
+          </header>
+          <div class="exp-rule" aria-hidden="true"><i></i></div>
+          <div class="acc" id="accordion">
+            <div class="acc-item is-open">
+              <h3 class="acc-h">
+                <button class="acc-btn" id="accBtn1" type="button" aria-expanded="true" aria-controls="accPanel1">
+                  <span class="acc-date" data-i18n="exp.e1.date">2026 — now</span>
+                  <span class="acc-main">
+                    <span class="acc-role" data-i18n="exp.e1.role">BSc Computer Science, first year</span>
+                    <span class="acc-org" data-i18n="exp.e1.org">Alamein International University (AIU), Egypt</span>
+                  </span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="accPanel1" role="region" aria-labelledby="accBtn1">
+                <div class="acc-inner"><p data-i18n="exp.e1.body">Programming, data structures and algorithms, and database fundamentals.</p></div>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3 class="acc-h">
+                <button class="acc-btn" id="accBtn2" type="button" aria-expanded="false" aria-controls="accPanel2">
+                  <span class="acc-date" data-i18n="exp.e2.date">Nov 2026 — now</span>
+                  <span class="acc-main">
+                    <span class="acc-role" data-i18n="exp.e2.role">Short-form video editor</span>
+                    <span class="acc-org" data-i18n="exp.e2.org">Freelance</span>
+                  </span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="accPanel2" role="region" aria-labelledby="accBtn2">
+                <div class="acc-inner"><p data-i18n="exp.e2.body">Faceless short videos: scripting, editing and delivery. Own channel: Qalb Saleem, Arabic short-form storytelling.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 CONTACT ================= -->
+    <section class="contact" id="contact" aria-labelledby="contactSrTitle" data-scene="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="contact-head" data-reveal>
+          <p class="sec-index"><bdi dir="ltr" data-i18n="contact.index">05 / 05</bdi></p>
+          <p class="script script--accent" data-i18n="contact.script">Contact</p>
+        </header>
+        <h2 class="sr-only" id="contactSrTitle"><span data-i18n-html="contact.particle">LET'S TALK.</span></h2>
+        <p class="contact-particle-text" id="particleText" aria-hidden="true" data-i18n-html="contact.particle">LET'S TALK.</p>
+        <div class="contact-space" id="contactSpace" aria-hidden="true"></div>
+
+        <div class="contact-email-row" data-reveal>
+          <a class="contact-email" id="contactEmail" href="mailto:mahmoudabdelzain1@gmail.com" data-config-link="email" dir="ltr" data-i18n-attr="aria-label:contact.emailAria">mahmoudabdelzain1@gmail.com</a>
+          <button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email address" data-i18n-attr="aria-label:contact.copyAria">
+            <span id="copyLabel" data-i18n="contact.copy" aria-live="polite">Copy email</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6.5A1.5 1.5 0 0 0 14.5 5h-8A1.5 1.5 0 0 0 5 6.5v9A1.5 1.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+
+        <div class="contact-channels" data-reveal>
+          <p class="mini-title" data-i18n="contact.channels">Find me online</p>
+          <ul class="channel-list">
+            <li><a class="channel" href="https://github.com/mahmoud-abdelzain" target="_blank" rel="noopener" data-config-link="github" data-i18n-html="contact.github" data-i18n-attr="aria-label:contact.githubAria">GitHub</a></li>
+            <li><a class="channel" href="https://linkedin.com/in/mahmoud-abdel-zain-983064430" target="_blank" rel="noopener" data-config-link="linkedin" data-i18n-html="contact.linkedin" data-i18n-attr="aria-label:contact.linkedinAria">LinkedIn</a></li>
+            <li><a class="channel" href="/assets/cv.pdf" download data-config-link="cv" data-i18n-html="contact.cv" data-i18n-attr="aria-label:contact.cvAria">Download CV</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p class="footer-copy">© <span id="year">2026</span> <span id="footerName">Mahmoud Abdelzein</span> · <span data-i18n="contact.signoff">Backend Developer · Alexandria, Egypt</span> · <span data-i18n="contact.footerRights">All rights reserved.</span></p>
+        <div class="footer-actions">
+          <button class="lite-toggle" type="button" data-lite-toggle aria-pressed="false" data-i18n="nav.lite" data-i18n-attr="aria-label:nav.liteAria">Lite mode</button>
+          <a class="footer-top" href="#home" data-nav data-i18n="contact.top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================= PROJECT DETAIL DIALOG ================= -->
+  <div class="project-overlay" id="projectOverlay" role="dialog" aria-modal="true" aria-label="Project details" data-i18n-attr="aria-label:work.dialogAria" hidden>
+    <div class="overlay-inner" id="overlayInner" role="document">
+      <div class="overlay-bar">
+        <p class="overlay-counter" id="overlayCounter" aria-live="polite">01 / 03</p>
+        <button class="overlay-close" id="overlayClose" type="button" aria-label="Close project details" data-i18n-attr="aria-label:work.close">
+          <span data-i18n="work.close">Close</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="overlay-panels">
+
+        <article class="overlay-panel" data-panel="0" hidden>
+          <div class="overlay-media media-slot" data-media="project1">
+            <img class="media-img" data-asset="/assets/projects/taskflow-api.jpg" alt="TaskFlow API project image" data-i18n-attr="alt:work.imgAlt1" loading="lazy" decoding="async" width="1280" height="720">
+            <span class="media-fallback">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 17h38M12 24h10M12 29h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="media-fallback-label" data-i18n="work.media">Project screenshot, 16:9</span>
+              <span class="media-fallback-note">16:9</span>
+            </span>
+          </div>
+          <div class="overlay-head">
+            <h2 class="overlay-title" id="overlayT1" data-i18n-html="work.p1.title">TaskFlow API</h2>
+            <p class="overlay-scope" data-i18n-html="work.p1.scope">REST API for team task management</p>
+          </div>
+          <p class="overlay-detail" data-i18n-html="work.p1.detail">Built a Spring Boot REST API with JWT authentication and role-based access for admin, manager and member, plus validation, pagination and consistent error responses. Backed by PostgreSQL with versioned Flyway migrations and documented with OpenAPI. Unit and slice tests in JUnit 5 and Mockito; packaged with Docker Compose for one-command startup.</p>
+          <div class="overlay-stack">
+            <p class="mini-title" data-i18n="work.stackLabel">Full stack</p>
+            <p class="overlay-stack-line" data-i18n-html="work.p1.stack">Java 17, Spring Boot, Spring Security, JWT, PostgreSQL, Flyway, JUnit 5, Docker</p>
+          </div>
+          <ul class="metric-row">
+            <li class="metric" data-i18n-html="work.p1.metric1">40+ endpoints</li>
+            <li class="metric" data-i18n-html="work.p1.metric2">85% line coverage</li>
+            <li class="metric" data-i18n-html="work.p1.metric3">docker compose up</li>
+          </ul>
+          <div class="overlay-actions">
+            <a class="btn btn--accent" href="https://github.com/mahmoud-abdelzain/taskflow-api" target="_blank" rel="noopener" data-config-link="repo:taskflow" data-i18n="work.repo" data-i18n-attr="aria-label:work.p1.repoAria">GitHub repository</a>
+          </div>
+        </article>
+
+        <article class="overlay-panel" data-panel="1" hidden>
+          <div class="overlay-media media-slot" data-media="project2">
+            <img class="media-img" data-asset="/assets/projects/stockpilot.jpg" alt="StockPilot project image" data-i18n-attr="alt:work.imgAlt2" loading="lazy" decoding="async" width="1280" height="720">
+            <span class="media-fallback">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 17h38M12 24h10M12 29h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="media-fallback-label" data-i18n="work.media">Project screenshot, 16:9</span>
+              <span class="media-fallback-note">16:9</span>
+            </span>
+          </div>
+          <div class="overlay-head">
+            <h2 class="overlay-title" id="overlayT2" data-i18n-html="work.p2.title">StockPilot</h2>
+            <p class="overlay-scope" data-i18n-html="work.p2.scope">Inventory and reservation service</p>
+          </div>
+          <p class="overlay-detail" data-i18n-html="work.p2.detail">Records every stock movement in an append-only ledger and holds each reservation in one database transaction, using optimistic locking to reject conflicting updates instead of failing silently. Integration tests run against real PostgreSQL with Testcontainers; a Redis cache serves repeated catalog reads.</p>
+          <div class="overlay-stack">
+            <p class="mini-title" data-i18n="work.stackLabel">Full stack</p>
+            <p class="overlay-stack-line" data-i18n-html="work.p2.stack">Java 17, Spring Boot, Hibernate, PostgreSQL, Redis, Testcontainers, Maven</p>
+          </div>
+          <ul class="metric-row">
+            <li class="metric" data-i18n-html="work.p2.metric1">0 oversells at 50 threads</li>
+            <li class="metric" data-i18n-html="work.p2.metric2">~8x faster cached reads</li>
+            <li class="metric" data-i18n-html="work.p2.metric3">Testcontainers</li>
+          </ul>
+          <div class="overlay-actions">
+            <a class="btn btn--accent" href="https://github.com/mahmoud-abdelzain/stockpilot" target="_blank" rel="noopener" data-config-link="repo:stockpilot" data-i18n="work.repo" data-i18n-attr="aria-label:work.p2.repoAria">GitHub repository</a>
+          </div>
+        </article>
+
+        <article class="overlay-panel" data-panel="2" hidden>
+          <div class="overlay-media media-slot" data-media="project3">
+            <img class="media-img" data-asset="/assets/projects/batchlift.jpg" alt="BatchLift project image" data-i18n-attr="alt:work.imgAlt3" loading="lazy" decoding="async" width="1280" height="720">
+            <span class="media-fallback">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 17h38M12 24h10M12 29h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="media-fallback-label" data-i18n="work.media">Project screenshot, 16:9</span>
+              <span class="media-fallback-note">16:9</span>
+            </span>
+          </div>
+          <div class="overlay-head">
+            <h2 class="overlay-title" id="overlayT3" data-i18n-html="work.p3.title">BatchLift</h2>
+            <p class="overlay-scope" data-i18n-html="work.p3.scope">CSV to PostgreSQL ETL command-line tool</p>
+          </div>
+          <p class="overlay-detail" data-i18n-html="work.p3.detail">Validates and transforms each file, then batch-loads it into PostgreSQL over JDBC with a connection pool, writing a per-row error report for every rejected line. Loads are idempotent through upserts, retried on transient failures and scheduled as a containerised job.</p>
+          <div class="overlay-stack">
+            <p class="mini-title" data-i18n="work.stackLabel">Full stack</p>
+            <p class="overlay-stack-line" data-i18n-html="work.p3.stack">Java 17, JDBC, HikariCP, PostgreSQL, Docker, JUnit</p>
+          </div>
+          <ul class="metric-row">
+            <li class="metric" data-i18n-html="work.p3.metric1">250,000 rows</li>
+            <li class="metric" data-i18n-html="work.p3.metric2">under 2 minutes</li>
+            <li class="metric" data-i18n-html="work.p3.metric3">idempotent upserts</li>
+          </ul>
+          <div class="overlay-actions">
+            <a class="btn btn--accent" href="https://github.com/mahmoud-abdelzain/batchlift" target="_blank" rel="noopener" data-config-link="repo:batchlift" data-i18n="work.repo" data-i18n-attr="aria-label:work.p3.repoAria">GitHub repository</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="overlay-foot">
+        <button class="btn btn--ghost btn--sm" id="overlayPrev" type="button" aria-label="Previous project" data-i18n-attr="aria-label:work.prevP">
+          <svg class="icon-dir icon-dir--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="work.prevP">Previous project</span>
+        </button>
+        <button class="btn btn--ghost btn--sm" id="overlayNext" type="button" aria-label="Next project" data-i18n-attr="aria-label:work.nextP">
+          <span data-i18n="work.nextP">Next project</span>
+          <svg class="icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas class="dissolve" id="dissolve" aria-hidden="true"></canvas>
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+
+  <!-- SVG filter used on email hover (subtle distortion, not canvas). -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <filter id="emailWobble" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="noise">
+        <animate attributeName="seed" from="1" to="24" dur="2s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

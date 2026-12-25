@@ -1,0 +1,19 @@
+{
+  "name": "mahmoud-abdelzein-portfolio",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "description": "Bilingual 3D scroll-driven portfolio for Mahmoud Abdelzein, Backend Developer.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:i18n": "node scripts/check-i18n.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "three": "^0.188.0",
+    "vite": "^8.4.6"
+  }
+}
