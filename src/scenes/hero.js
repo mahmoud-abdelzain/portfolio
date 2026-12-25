@@ -7,15 +7,6 @@ const TILE_FRACTIONS = [
   [0.07, 0.8], [0.93, 0.76], [0.2, 0.92], [0.8, 0.92],
 ];
 
-/* Cheap smooth 3D noise built from sines: enough for a liquid-metal wobble. */
-function wobble(x, y, z, t) {
-  return (
-    Math.sin(x * 1.6 + t * 0.9) * Math.sin(y * 1.9 - t * 0.7) * Math.sin(z * 1.4 + t * 0.5) +
-    0.5 * Math.sin((x + y) * 2.3 + t * 1.3) * Math.sin((y - z) * 2.1 - t * 0.6) +
-    0.35 * Math.sin((z + x) * 2.9 - t * 1.1)
-  );
-}
-
 /* Abstract backend glyphs drawn procedurally on 2D canvases (no brand logos). */
 function drawGlyph(kind, accent) {
   const c = document.createElement("canvas");
@@ -79,10 +70,10 @@ export function createHero(tier, tokens, config) {
   const accent = tokens.accent;
   const textColor = tokens.text;
 
-  /* ---------- Liquid-metal blob (replaces the letter O in English) ---------- */
+  /* ---------- Liquid-metal blob (GPU vertex wobble, replaces the letter O in English) ---------- */
   const detail = tier === "high" ? 4 : tier === "medium" ? 3 : 2;
   const blobGeo = new THREE.IcosahedronGeometry(1, detail);
-  const blobBase = blobGeo.attributes.position.array.slice();
+  const blobUniforms = { uTime: { value: 0 }, uAmp: { value: 0.115 } };
   const blobMat = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(textColor),
     metalness: 1,
@@ -93,6 +84,51 @@ export function createHero(tier, tokens, config) {
     transparent: true,
     opacity: 1,
   });
+  blobMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = blobUniforms.uTime;
+    shader.uniforms.uAmp = blobUniforms.uAmp;
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        /* glsl */`
+        #include <common>
+        uniform float uTime;
+        uniform float uAmp;
+        float blobWobble(vec3 p, float t) {
+          return (
+            sin(p.x * 1.6 + t * 0.9) * sin(p.y * 1.9 - t * 0.7) * sin(p.z * 1.4 + t * 0.5) +
+            0.5 * sin((p.x + p.y) * 2.3 + t * 1.3) * sin((p.y - p.z) * 2.1 - t * 0.6) +
+            0.35 * sin((p.z + p.x) * 2.9 - t * 1.1)
+          );
+        }
+        vec3 displaceBlob(vec3 p, float t) {
+          return p * (1.0 + uAmp * blobWobble(p, t));
+        }
+        `
+      )
+      .replace(
+        "#include <beginnormal_vertex>",
+        /* glsl */`
+        #include <beginnormal_vertex>
+        vec3 bDir = normalize(position);
+        vec3 bRef = abs(bDir.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
+        vec3 bT1 = normalize(cross(bRef, bDir));
+        vec3 bT2 = normalize(cross(bDir, bT1));
+        float bEps = 0.025;
+        vec3 bp0 = displaceBlob(position, uTime);
+        vec3 bp1 = displaceBlob(normalize(position + bT1 * bEps), uTime);
+        vec3 bp2 = displaceBlob(normalize(position + bT2 * bEps), uTime);
+        objectNormal = normalize(cross(bp1 - bp0, bp2 - bp0));
+        `
+      )
+      .replace(
+        "#include <begin_vertex>",
+        /* glsl */`
+        #include <begin_vertex>
+        transformed = displaceBlob(position, uTime);
+        `
+      );
+  };
   const blob = new THREE.Mesh(blobGeo, blobMat);
   blob.position.z = 0.2;
   group.add(blob);
@@ -275,16 +311,8 @@ export function createHero(tier, tokens, config) {
     dust.rotation.z = t * 0.015;
     dustMat.opacity = 0.34 * blobFade;
 
-    const pos = blobGeo.attributes.position;
-    const arr = pos.array;
-    const amp = 0.115;
-    for (let i = 0; i < arr.length; i += 3) {
-      const bx = blobBase[i], by = blobBase[i + 1], bz = blobBase[i + 2];
-      const f = 1 + amp * wobble(bx, by, bz, t);
-      arr[i] = bx * f; arr[i + 1] = by * f; arr[i + 2] = bz * f;
-    }
-    pos.needsUpdate = true;
-    blobGeo.computeVertexNormals();
+    /* GPU vertex shader updates blob wobble & normals with a single uniform write. */
+    blobUniforms.uTime.value = t;
 
     /* Sphere: slow drift + cursor reaction. */
     const targetRotY = t * 0.05 + pointer.x * 0.55;

@@ -85,6 +85,49 @@ export function createAbout(tier, tokens, config) {
   ribbon.frustumCulled = false;
   group.add(ribbon);
 
+  /* Outer additive glow shell (bloom-like aura without breaking canvas alpha transparency). */
+  const glowGeo = new THREE.TubeGeometry(curve, 220, 0.088, 8, false);
+  const glowMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: accent.clone() },
+      uProgress: { value: 0 },
+    },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        vUv = uv;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: /* glsl */`
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      uniform vec3 uColor;
+      uniform float uTime;
+      uniform float uProgress;
+      void main() {
+        float core = pow(abs(dot(vNormal, vViewDir)), 1.8);
+        float pulse = 0.65 + 0.35 * sin(vUv.x * 95.0 - uTime * 3.2);
+        float head = smoothstep(uProgress - 0.08, uProgress, vUv.x) * 0.7;
+        float alpha = core * (0.28 * pulse + 0.25 * head);
+        gl_FragColor = vec4(uColor, alpha);
+      }
+    `,
+  });
+  const ribbonGlow = new THREE.Mesh(glowGeo, glowMat);
+  ribbonGlow.frustumCulled = false;
+  group.add(ribbonGlow);
+
   /* ---------- Stations: orbit rings + drifting dots ---------- */
   const stationTs = [0.14, 0.5, 0.86];
   const ringGeo = new THREE.TorusGeometry(1, 0.012, 6, 72);
@@ -243,9 +286,13 @@ export function createAbout(tier, tokens, config) {
   function update(dt, t, pointer, progress) {
     tubeMat.uniforms.uTime.value = t;
     tubeMat.uniforms.uProgress.value = progress;
+    glowMat.uniforms.uTime.value = t;
+    glowMat.uniforms.uProgress.value = progress;
     const eased = THREE.MathUtils.smoothstep(progress, 0.0, 0.86);
     const total = tubeGeo.index.count;
-    tubeGeo.setDrawRange(0, Math.max(6, Math.floor(total * Math.max(0.02, eased))));
+    const drawCount = Math.max(6, Math.floor(total * Math.max(0.02, eased)));
+    tubeGeo.setDrawRange(0, drawCount);
+    glowGeo.setDrawRange(0, drawCount);
 
     const activeIndex = progress < 0.36 ? 0 : progress < 0.68 ? 1 : 2;
     lastActive = activeIndex;
@@ -276,7 +323,7 @@ export function createAbout(tier, tokens, config) {
   }
 
   function dispose() {
-    tubeGeo.dispose(); tubeMat.dispose(); ringGeo.dispose();
+    tubeGeo.dispose(); tubeMat.dispose(); glowGeo.dispose(); glowMat.dispose(); ringGeo.dispose();
     for (const s of stations) {
       for (const r of s.rings) r.material.dispose();
       s.dotGeo.dispose(); s.dotMat.dispose();
