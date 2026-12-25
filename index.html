@@ -6,7 +6,7 @@
   <title>Mahmoud Abdelzein — Backend Developer</title>
   <meta name="description" content="Backend developer working in Java and Spring Boot, building REST APIs with SQL databases, secure authentication and automated tests.">
   <meta name="author" content="Mahmoud Abdelzein">
-  <meta name="theme-color" content="#0A0A0B">
+  <meta name="theme-color" content="#090909">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://mahmoud-abdelzain-portfolio.pages.dev/">
   <meta property="og:type" content="website">
@@ -19,10 +19,11 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Mahmoud Abdelzein — Backend Developer">
   <meta name="twitter:description" content="Backend developer working in Java and Spring Boot, building REST APIs with SQL databases, secure authentication and automated tests.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230A0A0B'/%3E%3Cpath d='M14 46V18h6l12 17 12-17h6v28h-6V28L32 44 20 28v18z' fill='%23C9F24D'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23090909'/%3E%3Cpath d='M14 46V18h6l12 17 12-17h6v28h-6V28L32 44 20 28v18z' fill='%23C4FF32'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap"></noscript>
   <link rel="stylesheet" href="/src/styles/base.css">
   <link rel="stylesheet" href="/src/styles/sections.css">
   <link rel="stylesheet" href="/src/styles/scenes.css">
@@ -46,7 +47,7 @@
       try { lite = localStorage.getItem("portfolio-lite") === "1"; } catch (e) {}
       if (lite || reduce) d.classList.add("lite");
       if (reduce) d.classList.add("reduced");
-      if (!reduce) {
+      if (!reduce && window.innerWidth >= 768) {
         var seen = false;
         try { seen = sessionStorage.getItem("portfolio-intro-seen") === "1"; } catch (e) {}
         if (!seen) d.classList.add("intro");

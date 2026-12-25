@@ -416,10 +416,29 @@ async function initStage() {
   }
 }
 
+let stageScheduled = false;
 function scheduleStage() {
-  if (lite) return;
-  const idle = window.requestIdleCallback ? window.requestIdleCallback.bind(window) : (fn) => window.setTimeout(fn, 200);
-  idle(() => { if (!lite) initStage(); }, { timeout: 1400 });
+  if (lite || stageScheduled) return;
+  stageScheduled = true;
+  if (tier === "high") {
+    const idle = window.requestIdleCallback ? window.requestIdleCallback.bind(window) : (fn) => window.setTimeout(fn, 250);
+    idle(() => { if (!lite) initStage(); }, { timeout: 1400 });
+    return;
+  }
+  /* On mobile / mid-tier CPUs, defer heavy WebGL compilation until first interaction
+     so initial paint stays instant and Total Blocking Time stays near zero. */
+  const opts = { once: true, passive: true };
+  const fire = () => {
+    window.removeEventListener("pointerdown", fire, opts);
+    window.removeEventListener("scroll", fire, opts);
+    window.removeEventListener("touchstart", fire, opts);
+    window.removeEventListener("keydown", fire, opts);
+    if (!lite) initStage();
+  };
+  window.addEventListener("pointerdown", fire, opts);
+  window.addEventListener("scroll", fire, opts);
+  window.addEventListener("touchstart", fire, opts);
+  window.addEventListener("keydown", fire, opts);
 }
 
 async function setLite(on, persist = true) {
@@ -485,11 +504,11 @@ function runIntro() {
       try { sessionStorage.setItem("portfolio-intro-seen", "1"); } catch (e) { /* ignore */ }
     },
   });
-  tl.fromTo("#introSig", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
-  tl.to(paths, { strokeDashoffset: 0, duration: 0.55, stagger: 0.16, ease: "power2.inOut" }, 0.05);
-  tl.add(() => startEntrance(), 1.15);
-  tl.to(introEl, { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 1.25);
-  tl.set(introEl, { display: "none" }, 1.7);
+  tl.fromTo("#introSig", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 0);
+  tl.to(paths, { strokeDashoffset: 0, duration: 0.42, stagger: 0.1, ease: "power2.inOut" }, 0.04);
+  tl.add(() => startEntrance(), 0.65);
+  tl.to(introEl, { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 0.72);
+  tl.set(introEl, { display: "none" }, 1.07);
   /* Hard safety net: the portfolio never stays hidden behind the intro. */
   window.setTimeout(() => {
     if (root.classList.contains("intro")) {
